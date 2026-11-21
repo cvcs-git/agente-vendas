@@ -1,0 +1,41 @@
+data;modelo;versao;raciocinio;num_ctx;id;segundos;arquivo;erro
+21/11/2026 14:27;qwen3.5:9b;v1;true;8192;P01;72.3;resultados\v1\qwen3.5-9b-ollama\p01.sql;
+21/11/2026 14:29;qwen3.5:9b;v1;true;8192;P02;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 14:33;qwen3.5:9b;v1;true;8192;P03;74.1;resultados\v1\qwen3.5-9b-ollama\p03.sql;
+21/11/2026 14:34;qwen3.5:9b;v1;true;8192;P04;20.5;resultados\v1\qwen3.5-9b-ollama\p04.txt;
+21/11/2026 14:35;qwen3.5:9b;v1;true;8192;P05;98.0;resultados\v1\qwen3.5-9b-ollama\p05.sql;
+21/11/2026 14:36;qwen3.5:9b;v1;true;8192;P06;165.2;resultados\v1\qwen3.5-9b-ollama\p06.sql;
+21/11/2026 14:39;qwen3.5:9b;v1;true;8192;P07;86.5;resultados\v1\qwen3.5-9b-ollama\p07.sql;
+21/11/2026 14:41;qwen3.5:9b;v1;true;8192;P08;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 14:45;qwen3.5:9b;v1;true;8192;P09a;34.3;resultados\v1\qwen3.5-9b-ollama\p09a.sql;
+21/11/2026 14:45;qwen3.5:9b;v1;true;8192;P09b;151.1;resultados\v1\qwen3.5-9b-ollama\p09b.sql;
+21/11/2026 14:48;qwen3.5:9b;v1;true;8192;P10;37.7;resultados\v1\qwen3.5-9b-ollama\p10.sql;
+21/11/2026 14:48;qwen3.5:9b;v1;true;8192;P11;173.8;resultados\v1\qwen3.5-9b-ollama\p11.sql;
+21/11/2026 14:51;qwen3.5:9b;v1;true;8192;P12;112.3;resultados\v1\qwen3.5-9b-ollama\p12.sql;
+21/11/2026 14:53;qwen3.5:9b;v1;true;8192;P13;168.0;resultados\v1\qwen3.5-9b-ollama\p13.sql;
+21/11/2026 14:56;qwen3.5:9b;v1;true;8192;P14;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 15:00;qwen3.5:9b;v1;true;8192;P15;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 15:04;qwen3.5:9b;v1;true;8192;P16;85.7;resultados\v1\qwen3.5-9b-ollama\p16.sql;
+21/11/2026 15:05;qwen3.5:9b;v1;true;8192;P18;127.4;resultados\v1\qwen3.5-9b-ollama\p18.sql;
+21/11/2026 15:07;qwen3.5:9b;v1;true;8192;P19;113.6;resultados\v1\qwen3.5-9b-ollama\p19.sql;
+21/11/2026 15:09;qwen3.5:9b;v1;true;8192;P20;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 15:13;qwen3.5:9b;v1;true;8192;P21;145.3;resultados\v1\qwen3.5-9b-ollama\p21.sql;
+21/11/2026 15:15;qwen3.5:9b;v1;true;8192;P22;212.5;resultados\v1\qwen3.5-9b-ollama\p22.sql;
+21/11/2026 15:19;qwen3.5:9b;v1;true;8192;P23;171.5;resultados\v1\qwen3.5-9b-ollama\p23.sql;
+21/11/2026 15:22;qwen3.5:9b;v1;true;8192;P24;106.7;resultados\v1\qwen3.5-9b-ollama\p24.sql;
+21/11/2026 15:23;qwen3.5:9b;v1;true;8192;P25;12.6;resultados\v1\qwen3.5-9b-ollama\p25.sql;
+21/11/2026 15:24;qwen3.5:9b;v1;true;8192;P26;96.5;resultados\v1\qwen3.5-9b-ollama\p26.sql;
+21/11/2026 15:25;qwen3.5:9b;v1;true;8192;P27;127.7;resultados\v1\qwen3.5-9b-ollama\p27.sql;
+21/11/2026 15:27;qwen3.5:9b;v1;true;8192;P28;87.9;resultados\v1\qwen3.5-9b-ollama\p28.sql;
+21/11/2026 15:29;qwen3.5:9b;v1;true;8192;P29;207.4;resultados\v1\qwen3.5-9b-ollama\p29.sql;
+21/11/2026 15:32;qwen3.5:9b;v1;true;8192;P30;92.7;resultados\v1\qwen3.5-9b-ollama\p30.sql;
+21/11/2026 15:34;qwen3.5:9b;v1;true;8192;V01;191.9;resultados\v1\qwen3.5-9b-ollama\v01.sql;
+21/11/2026 15:37;qwen3.5:9b;v1;true;8192;V02;131.0;resultados\v1\qwen3.5-9b-ollama\v02.sql;
+21/11/2026 15:39;qwen3.5:9b;v1;true;8192;V03;199.4;resultados\v1\qwen3.5-9b-ollama\v03.sql;
+21/11/2026 15:43;qwen3.5:9b;v1;true;8192;V04;10.7;resultados\v1\qwen3.5-9b-ollama\v04.sql;
+21/11/2026 15:43;qwen3.5:9b;v1;true;8192;V05;105.2;resultados\v1\qwen3.5-9b-ollama\v05.sql;
+21/11/2026 15:44;qwen3.5:9b;v1;true;8192;V06;94.8;resultados\v1\qwen3.5-9b-ollama\v06.sql;
+21/11/2026 15:46;qwen3.5:9b;v1;true;8192;V07;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 15:50;qwen3.5:9b;v1;true;8192;V08;166.0;resultados\v1\qwen3.5-9b-ollama\v08.sql;
+21/11/2026 15:53;qwen3.5:9b;v1;true;8192;V09;11.1;resultados\v1\qwen3.5-9b-ollama\v09.txt;
+21/11/2026 15:53;qwen3.5:9b;v1;true;8192;V10;208.2;resultados\v1\qwen3.5-9b-ollama\v10.sql;

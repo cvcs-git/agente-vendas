@@ -1,0 +1,1 @@
+SEM DADOS: A tabela de vendas não possui campos relacionados ao status de pagamento, boletos ou vencimentos. O esquema do banco inclui apenas informações sobre emissão de notas fiscais e valores, mas não há dados sobre pagamentos em atraso.

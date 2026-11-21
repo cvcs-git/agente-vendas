@@ -1,0 +1,9 @@
+SELECT " #" AS produto,
+       SUM(CASE WHEN DATE(Emissão) BETWEEN '2026-01-01' AND '2026-02-28' THEN Qnt ELSE 0 END) AS qnt_primeiro_bimestre,
+       SUM(CASE WHEN DATE(Emissão) BETWEEN '2026-03-01' AND '2026-04-30' THEN Qnt ELSE 0 END) AS qnt_segundo_bimestre,
+       (SUM(CASE WHEN DATE(Emissão) BETWEEN '2026-03-01' AND '2026-04-30' THEN Qnt ELSE 0 END) - SUM(CASE WHEN DATE(Emissão) BETWEEN '2026-01-01' AND '2026-02-28' THEN Qnt ELSE 0 END)) AS aumento
+FROM vendas
+WHERE Nota != 'NFe 2217'
+GROUP BY " #"
+ORDER BY aumento DESC
+LIMIT 1;
