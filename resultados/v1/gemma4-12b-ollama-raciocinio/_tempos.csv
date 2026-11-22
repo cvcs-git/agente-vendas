@@ -1,0 +1,41 @@
+data;modelo;versao;raciocinio;num_ctx;id;segundos;arquivo;erro
+21/11/2026 17:57;gemma4:12b;v1;true;8192;P01;96.2;resultados\v1\gemma4-12b-ollama\p01.sql;
+21/11/2026 17:59;gemma4:12b;v1;true;8192;P02;70.4;resultados\v1\gemma4-12b-ollama\p02.sql;
+21/11/2026 18:00;gemma4:12b;v1;true;8192;P03;99.0;resultados\v1\gemma4-12b-ollama\p03.sql;
+21/11/2026 18:02;gemma4:12b;v1;true;8192;P04;64.5;resultados\v1\gemma4-12b-ollama\p04.sql;
+21/11/2026 18:03;gemma4:12b;v1;true;8192;P05;86.6;resultados\v1\gemma4-12b-ollama\p05.sql;
+21/11/2026 18:04;gemma4:12b;v1;true;8192;P06;65.4;resultados\v1\gemma4-12b-ollama\p06.sql;
+21/11/2026 18:05;gemma4:12b;v1;true;8192;P07;91.9;resultados\v1\gemma4-12b-ollama\p07.sql;
+21/11/2026 18:07;gemma4:12b;v1;true;8192;P08;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 18:15;gemma4:12b;v1;true;8192;P09a;75.2;resultados\v1\gemma4-12b-ollama\p09a.sql;
+21/11/2026 18:16;gemma4:12b;v1;true;8192;P09b;70.0;resultados\v1\gemma4-12b-ollama\p09b.sql;
+21/11/2026 18:17;gemma4:12b;v1;true;8192;P10;54.7;resultados\v1\gemma4-12b-ollama\p10.sql;
+21/11/2026 18:18;gemma4:12b;v1;true;8192;P11;93.1;resultados\v1\gemma4-12b-ollama\p11.sql;
+21/11/2026 18:20;gemma4:12b;v1;true;8192;P12;71.0;resultados\v1\gemma4-12b-ollama\p12.sql;
+21/11/2026 18:21;gemma4:12b;v1;true;8192;P13;344.7;resultados\v1\gemma4-12b-ollama\p13.sql;
+21/11/2026 18:27;gemma4:12b;v1;true;8192;P14;345.7;resultados\v1\gemma4-12b-ollama\p14.sql;
+21/11/2026 18:33;gemma4:12b;v1;true;8192;P15;87.1;resultados\v1\gemma4-12b-ollama\p15.sql;
+21/11/2026 18:34;gemma4:12b;v1;true;8192;P16;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 18:41;gemma4:12b;v1;true;8192;P18;38.9;resultados\v1\gemma4-12b-ollama\p18.sql;
+21/11/2026 18:42;gemma4:12b;v1;true;8192;P19;82.8;resultados\v1\gemma4-12b-ollama\p19.sql;
+21/11/2026 18:44;gemma4:12b;v1;true;8192;P20;28.0;resultados\v1\gemma4-12b-ollama\p20.sql;
+21/11/2026 18:44;gemma4:12b;v1;true;8192;P21;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 18:51;gemma4:12b;v1;true;8192;P22;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 18:58;gemma4:12b;v1;true;8192;P23;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 19:06;gemma4:12b;v1;true;8192;P24;62.6;resultados\v1\gemma4-12b-ollama\p24.sql;
+21/11/2026 19:07;gemma4:12b;v1;true;8192;P25;15.5;resultados\v1\gemma4-12b-ollama\p25.sql;
+21/11/2026 19:07;gemma4:12b;v1;true;8192;P26;33.9;resultados\v1\gemma4-12b-ollama\p26.sql;
+21/11/2026 19:08;gemma4:12b;v1;true;8192;P27;91.2;resultados\v1\gemma4-12b-ollama\p27.sql;
+21/11/2026 19:09;gemma4:12b;v1;true;8192;P28;100.0;resultados\v1\gemma4-12b-ollama\p28.sql;
+21/11/2026 19:11;gemma4:12b;v1;true;8192;P29;73.1;resultados\v1\gemma4-12b-ollama\p29.sql;
+21/11/2026 19:12;gemma4:12b;v1;true;8192;P30;230.7;resultados\v1\gemma4-12b-ollama\p30.sql;
+21/11/2026 19:16;gemma4:12b;v1;true;8192;V01;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 19:23;gemma4:12b;v1;true;8192;V02;40.3;resultados\v1\gemma4-12b-ollama\v02.sql;
+21/11/2026 19:24;gemma4:12b;v1;true;8192;V03;32.4;resultados\v1\gemma4-12b-ollama\v03.sql;
+21/11/2026 19:24;gemma4:12b;v1;true;8192;V04;97.5;resultados\v1\gemma4-12b-ollama\v04.sql;
+21/11/2026 19:26;gemma4:12b;v1;true;8192;V05;120.3;resultados\v1\gemma4-12b-ollama\v05.sql;
+21/11/2026 19:28;gemma4:12b;v1;true;8192;V06;104.8;resultados\v1\gemma4-12b-ollama\v06.sql;
+21/11/2026 19:30;gemma4:12b;v1;true;8192;V07;154.7;resultados\v1\gemma4-12b-ollama\v07.sql;
+21/11/2026 19:32;gemma4:12b;v1;true;8192;V08;112.3;resultados\v1\gemma4-12b-ollama\v08.sql;
+21/11/2026 19:34;gemma4:12b;v1;true;8192;V09;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+21/11/2026 19:42;gemma4:12b;v1;true;8192;V10;109.7;resultados\v1\gemma4-12b-ollama\v10.sql;
