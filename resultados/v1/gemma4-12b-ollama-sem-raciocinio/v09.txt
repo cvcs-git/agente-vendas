@@ -1,0 +1,1 @@
+ESCLARECER: O banco de dados fornecido não contém informações sobre datas de vencimento, status de pagamento ou tipos de pagamento (como boletos). Você poderia fornecer mais detalhes ou uma tabela com essas informações?

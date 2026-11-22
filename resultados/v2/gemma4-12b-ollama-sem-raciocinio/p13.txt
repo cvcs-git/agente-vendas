@@ -1,0 +1,1 @@
+ESCLARECER: A regra de negócio para "Crescendo ou caindo" exige a comparação entre a primeira e a segunda metade dos meses disponíveis no banco de dados, e não entre trimestres específicos. Além disso, a pergunta não especifica se a análise deve ser feita por cliente ou para a empresa como um todo.

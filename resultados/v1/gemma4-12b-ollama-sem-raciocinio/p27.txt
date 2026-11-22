@@ -1,0 +1,1 @@
+ESCLARECER: Você gostaria de ver o ranking do produto mais vendido por cliente (ex: Cliente A - Produto X) ou apenas a lista de produtos que lideram as vendas para cada cliente individualmente?

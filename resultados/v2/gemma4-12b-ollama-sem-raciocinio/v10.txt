@@ -1,0 +1,1 @@
+ESCLARECER: A view pedidos_efetivos e a view itens possuem a coluna emissao, mas não possuem uma coluna específica para o dia da semana. Para responder a essa pergunta, preciso saber se você deseja que eu extraia o dia da semana a partir da coluna de data e hora (emissão).

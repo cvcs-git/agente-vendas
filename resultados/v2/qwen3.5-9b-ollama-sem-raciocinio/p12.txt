@@ -1,0 +1,1 @@
+SEM DADOS: A métrica de rentabilidade não pode ser calculada com as tabelas disponíveis, pois faltam dados sobre custos ou despesas por cliente.

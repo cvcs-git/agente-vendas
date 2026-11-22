@@ -1,0 +1,1 @@
+SEM DADOS: informações sobre boletos e status de pagamento não existem nas tabelas fornecidas.

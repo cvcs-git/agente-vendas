@@ -1,0 +1,1 @@
+ESCLARECER: Você gostaria de saber qual foi o melhor mês em termos de faturamento total, volume de vendas ou número de pedidos?

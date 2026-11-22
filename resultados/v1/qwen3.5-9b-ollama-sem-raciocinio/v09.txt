@@ -1,0 +1,1 @@
+SEM DADOS: A tabela 'vendas' e a visão 'pedidos_efetivos' não contêm informações sobre status de pagamento (como "boleto", "atrasado" ou datas de vencimento/pagamento). O esquema fornecido apenas indica o campo "Pag" com tipo TEXT, mas sem valores de exemplo ou regras que definam o que constitui um boleto em atraso.

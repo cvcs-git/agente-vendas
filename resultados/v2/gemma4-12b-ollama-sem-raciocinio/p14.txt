@@ -1,0 +1,1 @@
+ESCLARECER: Você deseja saber a quantidade de clientes que, somados, representam os 80% maiores faturamentos (análise de Pareto) ou a quantidade de clientes que atingiram uma meta específica de 80% do faturamento total?

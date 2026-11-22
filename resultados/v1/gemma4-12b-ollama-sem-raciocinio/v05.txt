@@ -1,0 +1,1 @@
+ESCLARECER: Você gostaria de saber a porcentagem de impostos sobre o faturamento total da Alfa em 2026 ou sobre o valor total das notas fiscais (Total NF)? Além disso, a tabela não possui uma coluna específica para "Imposto", apenas "Total" (sem impostos) e "Total NF" (com impostos). Posso calcular a diferença entre esses dois valores para determinar o valor dos impostos.

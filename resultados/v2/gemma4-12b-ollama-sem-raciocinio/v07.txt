@@ -1,0 +1,1 @@
+ESCLARECER: A participação de Vendedor B deve ser calculada em relação a qual métrica (faturamento ou quantidade) e qual o total de referência (faturamento/quantidade de todos os vendedores ou apenas de um grupo específico)?

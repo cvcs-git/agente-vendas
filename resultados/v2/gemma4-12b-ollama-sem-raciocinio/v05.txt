@@ -1,0 +1,1 @@
+SEM DADOS: a coluna de impostos isolada não existe nas tabelas, apenas o valor total com impostos e o faturamento sem impostos.

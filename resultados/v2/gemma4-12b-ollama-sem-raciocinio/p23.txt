@@ -1,0 +1,1 @@
+ESCLARECER: O que você define como "maior aumento"? Você deseja o produto com a maior diferença absoluta de unidades entre o primeiro bimestre (janeiro-fevereiro) e o segundo bimestre (março-abril), ou o produto com a maior variação percentual de crescimento entre esses dois períodos?

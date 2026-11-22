@@ -1,0 +1,1 @@
+ESCLARECER: "Corneto" refere-se a um produto (Descrição), a um cliente (Razão Social/Nome Fantasia) ou a um modelo de produto (produto_base)?
