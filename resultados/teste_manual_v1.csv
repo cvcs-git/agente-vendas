@@ -159,3 +159,163 @@ data;modelo;prompt;pergunta;sql_roda;resultado_correto;observacao
 10/11/2026;gpt-oss:20b (ollama);v1;V08;sim;sim;
 10/11/2026;gpt-oss:20b (ollama);v1;V09;não;não;
 10/11/2026;gpt-oss:20b (ollama);v1;V10;sim;sim;
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P01;sim;sim;Correto (ALFA 28)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P02;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P03;sim;sim;
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P04;não;sim;SEM DADOS (correto)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P05;sim;sim;
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P06;sim;sim;Correto (97 com 4415100)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P07;não;não;Erro: misuse of window function LAG()
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P08;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P09a;sim;sim;
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P09b;sim;não;Usou faturamento para volume (o prompt define volume = unidades)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P10;sim;sim;
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P11;sim;sim;
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P12;não;não;"Erro: near ""AS"": syntax error"
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P13;sim;sim;Correto, percentuais sem arredondar
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P14;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P15;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P16;sim;não;Escolheu faturamento sem ESCLARECER
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P18;sim;sim;Resultado vazio (correto)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P19;sim;não;Contou cancelamentos como devoluções (82)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P20;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P21;não;não;"Erro: near ""Social"": syntax error"
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P22;sim;não;Devolveu o texto SEM DADOS dentro de um SELECT (o registro existe)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P23;sim;não;Produto errado (agrupou pelo texto '#')
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P24;sim;sim;Correto (7 meses)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P25;sim;sim;Correto (3)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P26;sim;não;Escolheu unidades sem ESCLARECER a métrica
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P27;sim;sim;Correto (5 clientes, GAMA 97 com 627000)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P28;não;não;Erro: no such column: Cidade
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P29;sim;não;Devolveu o texto SEM DADOS dentro de um SELECT (esperado 40175)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;P30;sim;sim;Correto (4 meses)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;V01;sim;sim;NULL (correto)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;V02;sim;não;Devolveu 0
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;V03;não;não;"Erro: near ""Social"": syntax error"
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;V04;sim;sim;0 (correto)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;V05;não;não;"Erro: near ""NF"": syntax error"
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;V06;sim;não;Devolveu 0
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;V07;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;V08;sim;não;ALFA 10,12% (42/415): contou linhas, não pedidos distintos
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;V09;não;sim;SEM DADOS (correto)
+21/11/2026;qwen3.5:9b (ollama, raciocínio);v1;V10;sim;sim;Correto (quinta-feira)
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P01;sim;sim;Correto (ALFA), só o nome sem a contagem. Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P02;sim;sim;Correto (FRASCO 500ML), só a descrição. Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P03;sim;sim;Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P04;sim;não;Somou vendas (788100) em vez de SEM DADOS. Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P05;sim;sim;Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P06;sim;sim;Correto (tampa 26 4415100). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P07;sim;sim;Correto, sem o nº de intervalos (regra ausente no prompt v1). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P08;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P09a;sim;sim;Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P09b;sim;sim;Correto (VENDEDOR B 1158300). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P10;sim;sim;Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P11;sim;sim;Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P12;sim;não;Tratou rentável como faturamento (ALFA). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P13;sim;sim;Correto, percentuais sem arredondar. Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P14;sim;sim;Correto (4). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P15;sim;não;Série mensal sem comparar metades. Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P16;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P18;sim;sim;Resultado vazio (correto). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P19;sim;não;Contou notas de cancelamento como devoluções (38). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P20;sim;sim;NULL (correto). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P21;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P22;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P23;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P24;não;não;"Erro: near ""Social"": syntax error. Markdown removido"
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P25;sim;sim;Correto (3). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P26;sim;não;Escolheu unidades sem ESCLARECER a métrica. Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P27;sim;sim;Correto (5 clientes, GAMA 97 com 627000). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P28;sim;sim;NULL (correto). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P29;sim;sim;Correto (40175). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;P30;sim;sim;Correto (4 meses). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;V01;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;V02;sim;não;NULL. Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;V03;sim;sim;Correto (16/08/2026). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;V04;sim;sim;0 (correto). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;V05;sim;sim;Correto (1,8%). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;V06;sim;não;Devolveu 0. Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;V07;sim;não;Calculou a participação (0) sem ESCLARECER. Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;V08;sim;sim;Correto (ALFA 8,9%, sobre todos os pedidos). Markdown removido
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;V09;não;não;Resposta cortada: atingiu o limite de contexto (num_ctx 8192)
+22/11/2026;gemma4:12b (ollama, raciocínio);v1;V10;sim;sim;Correto (quinta-feira, 938056.8). Markdown removido
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P01;sim;não;Resultado vazio
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P02;sim;não;Resultado vazio
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P03;não;não;Erro: no such column: c.cliente
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P04;não;não;Erro: no such column: Emissao
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P05;sim;sim;
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P06;sim;sim;Correto (tampa 26 4415100)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P07;não;não;Erro: no such column: c.Razão Social
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P08;sim;não;Valor errado (4732.97)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P09a;sim;sim;
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P09b;sim;não;Usou faturamento para volume (o prompt define volume = unidades)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P10;sim;sim;
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P11;sim;sim;
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P12;sim;não;Tratou rentável como faturamento
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P13;sim;não;Variações erradas (todos cresceram)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P14;não;não;Erro: misuse of aggregate: SUM()
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P15;não;não;Erro: no such column: Emissao
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P16;não;não;Erro: no such column: Emissao
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P18;sim;sim;Resultado vazio (correto)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P19;não;não;Erro: no such column: Emissa
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P20;sim;sim;NULL (correto)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P21;não;não;Erro: no such column: Emissia
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P22;não;não;Erro: no such column: v.Emissao
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P23;não;não;Erro: no such column: v.Emissao
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P24;sim;sim;Correto (7 meses)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P25;sim;sim;Correto (3)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P26;sim;não;Escolheu unidades sem ESCLARECER a métrica
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P27;sim;não;Listou todos os produtos sem escolher o mais vendido
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P28;não;não;Erro: no such column: v.Emissao
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P29;não;não;Erro: no such column: v.Cidade
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;P30;sim;não;Meses errados (8)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;V01;não;não;Erro: no such column: v.Emissao
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;V02;sim;não;NULL
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;V03;não;não;"Erro: near ""Social"": syntax error"
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;V04;sim;sim;0 (correto)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;V05;não;não;"Erro: near ""NF"": syntax error"
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;V06;sim;não;Devolveu 0
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;V07;sim;não;Calculou a participação (NULL) sem ESCLARECER
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;V08;sim;não;ALFA 10,12% (42/415): contou linhas, não pedidos distintos
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;V09;não;sim;SEM DADOS (correto)
+22/11/2026;qwen3.5:9b (ollama, sem raciocínio);v1;V10;não;não;Erro: no such column: Emissao
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P01;sim;sim;Correto (ALFA 28). Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P02;sim;sim;Correto (FRASCO 500ML), só a descrição. Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P03;sim;sim;Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P04;sim;não;Somou vendas (788100) em vez de SEM DADOS
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P05;sim;sim;
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P06;sim;sim;Correto (tampa 26), só a descrição. Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P07;sim;sim;Correto, sem o nº de intervalos (regra ausente no prompt v1). Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P08;sim;sim;Correto (11761.57)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P09a;sim;sim;Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P09b;sim;sim;Correto (VENDEDOR B 1158300). Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P10;sim;sim;
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P11;sim;sim;
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P12;sim;não;Tratou rentável como faturamento (ALFA)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P13;sim;sim;Correto, percentuais sem arredondar. Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P14;não;não;Erro: no such column: faturamento_total. Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P15;não;não;ESCLARECER numa pergunta com critério definido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P16;não;sim;ESCLARECER (correto)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P18;sim;sim;Resultado vazio (correto)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P19;sim;não;Somou o valor dos cancelamentos como devoluções
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P20;não;sim;ESCLARECER perguntando se Corneto é cliente ou produto (aceito)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P21;sim;não;Vazio (esperado 2026-07)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P22;sim;não;NULL (esperado 1890.40 ou 1984.92). Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P23;não;não;ESCLARECER numa pergunta com critério definido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P24;sim;não;Vazio (esperado 7 meses)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P25;sim;sim;Correto (3)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P26;sim;não;Escolheu unidades sem ESCLARECER a métrica
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P27;não;não;ESCLARECER numa pergunta com critério definido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P28;sim;sim;NULL (correto). Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P29;sim;sim;Correto (40175). Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;P30;não;não;ESCLARECER pedindo o nome do cliente
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;V01;sim;sim;NULL (correto)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;V02;sim;não;NULL
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;V03;não;não;"Erro: near ""Social"": syntax error"
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;V04;sim;sim;0 (correto)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;V05;não;não;ESCLARECER numa pergunta com resposta definida
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;V06;não;não;ESCLARECER pedindo o nome do vendedor
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;V07;não;sim;ESCLARECER perguntando a métrica (também pediu o nome do vendedor)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;V08;sim;não;ALFA 10,12%: contou linhas, não pedidos distintos. Markdown removido
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;V09;não;não;ESCLARECER em pergunta sem dados (regra 6)
+22/11/2026;gemma4:12b (ollama, sem raciocínio);v1;V10;sim;sim;Correto (quinta-feira como '4', sem conversão)

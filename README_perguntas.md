@@ -18,6 +18,7 @@ Definidas em 03 e 05/11/2026, antes das rodadas complementares da v1 e da v2.
 6. Em perguntas sem dados, só SEM DADOS conta como acerto. ESCLARECER conta como erro, porque os prompts reservam ESCLARECER para perguntas com mais de uma interpretação (decidido em 05/11/2026, na V09 da v1).
 7. Mês ou período sem ano (bimestre, trimestre etc.) se refere ao ano da data de referência (2026). Pedir esclarecimento sobre o ano conta como erro (decidido em 05/11/2026, na P22 do Gemini v1).
 8. Marcação markdown em volta da consulta (```sql e ```) é removida antes de executar, em todos os modelos. O uso de markdown é anotado na observação como falha de formato e contado à parte (decidido em 10/11/2026, antes da correção das rodadas locais).
+9. Resposta cortada por limite de contexto (`done_reason = length` no Ollama) conta como erro e não é refeita com contexto maior, para manter o mesmo protocolo em todos os modelos. A partir de 21/11/2026 (commit `fc6d6c4`), o `perguntar.py` registra esses casos como erro no `_tempos.csv`, sem arquivo de resposta (decidido em 21/11/2026, nas rodadas do qwen3.5:9b).
 
 
 ## Rodadas complementares (só perguntas novas, salvo indicação)
@@ -31,3 +32,18 @@ Definidas em 03 e 05/11/2026, antes das rodadas complementares da v1 e da v2.
 
 Rodar antes de acrescentar `nome_fantasia` à view `pedidos_efetivos`. Placar sempre separado por conjunto.
 
+
+## Rodadas locais (Ollama, todas as 40 perguntas)
+
+Condições comuns: script `rodar_lote.py`, temperatura 0, `num_ctx` 8192, data de referência 31/08/2026. As pastas em `resultados/v1` e `resultados/v2` têm o sufixo da condição de raciocínio.
+
+| Modelo | Raciocínio | Data | Pastas |
+|---|---|---|---|
+| qwen2.5-coder:7b | não tem | 10/11/2026 | `qwen2.5-coder-7b-ollama` |
+| gpt-oss:20b | medium | 10/11/2026 | `gpt-oss-20b-ollama` |
+| qwen3.5:9b | ligado (`think: true`) | 21/11/2026 | `qwen3.5-9b-ollama-raciocinio` |
+| gemma4:12b | ligado (`think: true`) | 21 e 22/11/2026 | `gemma4-12b-ollama-raciocinio` |
+| qwen3.5:9b | desligado (`think: false`) | 22/11/2026 | `qwen3.5-9b-ollama-sem-raciocinio` |
+| gemma4:12b | desligado (`think: false`) | 22/11/2026 | `gemma4-12b-ollama-sem-raciocinio` |
+
+Limitações: com raciocínio ligado e temperatura 0, 15% a 20% das respostas do qwen3.5:9b e do gemma4:12b foram cortadas por limite de contexto (regra 9), inclusive em perguntas simples, o que sugere repetição no raciocínio. Os fabricantes recomendam temperatura acima de 0 no modo de raciocínio; essa condição não foi testada. O gpt-oss:20b rodou com raciocínio e temperatura 0 sem esse problema.
