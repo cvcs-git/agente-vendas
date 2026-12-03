@@ -1,0 +1,15 @@
+data;modelo;prompt;pergunta;sql_roda;resultado_correto;observacao
+03/12/2026;gemma4:12b (ollama, raciocínio);v2-views;P08;sim;sim;Correto (11761.57) nas views novas; antes: no such column nome_fantasia
+03/12/2026;gemma4:12b (ollama, raciocínio);v2-views;V04;sim;sim;Resultado vazio (aceito) nas views novas; antes: no such column nome_fantasia
+03/12/2026;gemma4:12b (ollama, sem raciocínio);v2-views;P08;sim;sim;Correto (11761.57) nas views novas; antes: no such column nome_fantasia
+03/12/2026;gemma4:12b (ollama, sem raciocínio);v2-views;V04;sim;sim;Resultado vazio (aceito) nas views novas; antes: no such column nome_fantasia
+03/12/2026;gpt-oss:20b (ollama);v2-views;P08;sim;sim;Correto (11761.57) nas views novas; antes: no such column nome_fantasia
+03/12/2026;gpt-oss:20b (ollama);v2-views;P20;sim;sim;NULL (correto) nas views novas; antes: no such column nome_fantasia
+03/12/2026;gpt-oss:20b (ollama);v2-views;V04;sim;sim;Respondeu NAO (defensável, regra 3) nas views novas; antes: no such column nome_fantasia
+03/12/2026;openai/gpt-oss-20b;v2-views;P08;sim;sim;Correto (11761.57) nas views novas; antes: no such column nome_fantasia
+03/12/2026;openai/gpt-oss-20b;v2-views;P20;sim;sim;NULL (correto) nas views novas; antes: no such column nome_fantasia
+03/12/2026;openai/gpt-oss-20b;v2-views;V04;sim;sim;0 (correto) nas views novas; antes: no such column nome_fantasia
+03/12/2026;qwen2.5-coder:7b (ollama);v2-views;V04;sim;sim;Resultado vazio (aceito) nas views novas; antes: no such column nome_fantasia
+03/12/2026;qwen3.5:9b (ollama, raciocínio);v2-views;V04;sim;sim;0 (correto) nas views novas; antes: no such column nome_fantasia
+03/12/2026;qwen3.5:9b (ollama, sem raciocínio);v2-views;P08;sim;sim;Correto (11761.57) nas views novas; antes: no such column nome_fantasia
+03/12/2026;qwen3.5:9b (ollama, sem raciocínio);v2-views;V04;sim;sim;Resultado vazio (aceito) nas views novas; antes: no such column nome_fantasia
