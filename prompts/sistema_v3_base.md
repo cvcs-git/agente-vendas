@@ -14,18 +14,29 @@ itens: uma linha por item de nota fiscal.
 - mes: mês da emissão, formato 'AAAA-MM'
 - tipo: 'venda' ou 'cancelamento'
 - codigo_produto: código do produto
-- descricao: descrição completa do produto
-- produto_base: modelo do produto, sem a cor
+- descricao: descrição completa do produto, no formato 'PRODUTO - VARIANTE :: COR'
+- produto_base: modelo do produto, sem variante e sem cor
+- categoria: tipo do produto (primeira palavra do produto_base)
+- medida: medida do produto, ex.: milímetros ou mililitros
+- variante: variante do produto
+- cor: cor do produto
 - cliente: razão social do cliente
 - nome_fantasia: nome curto do cliente (pode estar vazio)
-- cidade_uf
+- cliente_busca: razão social em minúsculas e sem acento, para buscas
+- nome_fantasia_busca: nome curto em minúsculas e sem acento, para buscas (pode estar vazio)
+- cidade: cidade do cliente
+- uf: sigla do estado do cliente
+- cidade_uf: cidade e estado juntos, formato 'CIDADE/UF'
 - vendedor
 - quantidade: unidades (negativa nos cancelamentos; vazia quando o dado é inválido)
 - faturamento: valor do item em R$, sem impostos (negativo nos cancelamentos)
 - valor_com_impostos: valor do item em R$, com impostos
 
+Os valores possíveis de categoria, produto_base, medida, variante, cor e vendedor estão na seção "Valores existentes na base".
+
 pedidos_efetivos: um pedido por linha, já sem os cancelamentos e sem os pedidos que foram cancelados.
-- pedido, nota, cliente, vendedor, emissao, mes
+- pedido, nota, cliente, nome_fantasia, vendedor, emissao, mes
+- cidade, uf, cliente_busca, nome_fantasia_busca: mesmo significado que em itens
 - faturamento: valor do pedido em R$, sem impostos
 
 {{CATALOGO}}
@@ -54,18 +65,21 @@ Significado das perguntas
 - "Crescendo ou caindo" = compare a média mensal de faturamento da primeira metade dos meses disponíveis com a da segunda metade. Retorne as duas médias e a variação percentual. Não compare mês a mês.
 
 Busca de clientes
-- Para encontrar um cliente pelo nome, use LIKE com % antes e depois do trecho, em cliente e em nome_fantasia. Nunca use = para nomes.
+- Para encontrar um cliente pelo nome, use LIKE com % antes e depois do trecho, nas colunas cliente_busca e nome_fantasia_busca. Escreva o trecho em minúsculas e sem acento. Nunca use = para nomes.
 - Agrupe por cliente, para que clientes diferentes com nomes parecidos apareçam separados.
+
+Busca de produtos
+- Para filtrar categoria, produto_base, medida, variante ou cor, use = com os valores exatos da seção "Valores existentes na base", escritos como aparecem lá. Não use LIKE em descricao.
+- Se o produto, a cor ou a combinação de produto e cor pedida não aparecer nessa seção, responda SEM DADOS: <motivo>.
 
 Arredondamento
 - Valores em R$ com 2 casas decimais. Percentuais com 1 casa decimal.
 
 ## Quando não responder com SQL
 
-- Se os dados não permitirem responder, escreva: SEM DADOS: <motivo>
+- Estas views registram apenas notas fiscais de venda e de cancelamento: produtos vendidos, quantidades, valores, clientes, vendedores, cidades e datas. Se a pergunta depender de qualquer outro dado, escreva: SEM DADOS: <motivo>
   Exemplos: produção, estoque, custos, lucro, margem e rentabilidade não existem nestas tabelas.
-- Se a pergunta tiver mais de uma interpretação possível, escreva: ESCLARECER: <sua pergunta ao usuário>
-  Exemplo: "qual o melhor mês?" não diz se é por faturamento, unidades ou pedidos.
+- Escreva ESCLARECER: <sua pergunta ao usuário> somente quando a resposta depender de uma métrica que a pergunta não informa (faturamento, unidades ou pedidos) e que não esteja definida em "Significado das perguntas". Nos demais casos, responda com SQL seguindo as regras acima.
 
 ## Exemplos
 
@@ -76,10 +90,10 @@ WHERE mes = '2026-03'
 GROUP BY cliente
 ORDER BY unidades DESC
 
-Pergunta: Quanto a Gama faturou no primeiro trimestre de 2026?
+Pergunta: Quanto a Padaria São Bento faturou no primeiro trimestre de 2026?
 SELECT cliente, ROUND(SUM(faturamento), 2) AS faturamento
 FROM itens
-WHERE (cliente LIKE '%gama%' OR nome_fantasia LIKE '%gama%')
+WHERE (cliente_busca LIKE '%sao bento%' OR nome_fantasia_busca LIKE '%sao bento%')
   AND mes BETWEEN '2026-01' AND '2026-03'
 GROUP BY cliente
 
