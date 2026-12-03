@@ -47,3 +47,7 @@ Condições comuns: script `rodar_lote.py`, temperatura 0, `num_ctx` 8192, data 
 | gemma4:12b | desligado (`think: false`) | 22/11/2026 | `gemma4-12b-ollama-sem-raciocinio` |
 
 Limitações: com raciocínio ligado e temperatura 0, 15% a 20% das respostas do qwen3.5:9b e do gemma4:12b foram cortadas por limite de contexto (regra 9), inclusive em perguntas simples, o que sugere repetição no raciocínio. Os fabricantes recomendam temperatura acima de 0 no modo de raciocínio; essa condição não foi testada. O gpt-oss:20b rodou com raciocínio e temperatura 0 sem esse problema.
+
+### Estado das views usado na correção do piloto
+
+Todas as rodadas v1 e v2 (29/10 a 22/11/2026) foram corrigidas com as views da tag `piloto-v1-v2` (commit `eca1531`). A partir do commit "Dados do v3", as views `itens` e `pedidos_efetivos` ganharam colunas novas (categoria, medida, variante, cor, cidade, uf, nome_fantasia em `pedidos_efetivos` e colunas de busca sem acento). Nenhuma coluna antiga mudou e os 40 gabaritos dão o mesmo resultado, mas 14 respostas antigas que falhavam por usar `nome_fantasia` em `pedidos_efetivos` passam a executar no banco novo. Para reproduzir a correção do piloto, usar o banco da tag `piloto-v1-v2`.
