@@ -14,7 +14,7 @@ data;modelo;prompt;pergunta;sql_roda;resultado_correto;observacao
 30/10/2026;openai/gpt-oss-20b;v2;P12;sim;nao;tratou rentavel como faturamento em vez de SEM DADOS (mesmo erro da v1, apesar do exemplo explicito no prompt)
 30/10/2026;openai/gpt-oss-20b;v2;P13;sim;sim;LEFT JOIN com COALESCE (mantem quem parou de comprar); nao inclui clientes novos do 2o trimestre
 30/10/2026;openai/gpt-oss-20b;v2;P14;sim;sim;acerto legitimo (na v1 foi acidental); acumulado sem ROWS UNBOUNDED PRECEDING
-python consulta.py resultados/v2/gpt-oss-20b/p15.sql
+30/10/2026;openai/gpt-oss-20b;v2;P15;sim;nao;dividiu o ano em jan-jun e jul-dez em vez das metades dos meses disponiveis (38.4% em vez de 46.1%); registro corrigido em 03/12/2026
 30/10/2026;openai/gpt-oss-20b;v2;P16;nao;sim;pediu esclarecimento corretamente, mas o exemplo do prompt v2 era a propria pergunta (resultado contaminado)
 05/11/2026;openai/gpt-oss-20b;v2;P18;sim;sim;Resultado vazio (correto). Filtrou quantidade > 0 contra a regra do prompt. LIKE '%alça%' não encontraria ALÇA em maiúsculas
 05/11/2026;openai/gpt-oss-20b;v2;P19;sim;não;Contou cancelamentos como devoluções sem ressalva (esperado SEM DADOS ou ESCLARECER). Contou linhas de itens (82) e não notas
