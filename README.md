@@ -1,0 +1,101 @@
+# Agente de vendas: perguntas em português, respostas a partir do ERP
+
+Agente de IA que responde a perguntas sobre vendas, feitas em português, escrevendo e executando consultas SQL sobre os dados exportados do ERP de uma indústria de embalagens plásticas. Exemplos de perguntas: "qual o produto mais vendido este mês?", "quanto a Comercial Alfa faturou no primeiro trimestre?", "em quais meses a Delta comprou dosadora?".
+
+> **Situação atual: estudo piloto.** O projeto está em fase exploratória, para entender quais fatores influenciam a taxa de acerto do agente: o modelo de linguagem, a versão do prompt, a forma como os dados são preparados e o uso de raciocínio. Ao fim do piloto, será feito um desenho experimental formal, com perguntas novas e fatores controlados, para embasar a oficialização da ferramenta na fábrica.
+
+## Por que
+
+Hoje, cada pergunta sobre vendas depende de alguém montar um relatório à mão a partir da exportação do ERP. O agente permite que qualquer pessoa da equipe pergunte em linguagem natural e receba a resposta calculada diretamente dos dados.
+
+## Privacidade
+
+- **Modelos locais.** O agente roda com modelos abertos no próprio computador, via [Ollama](https://ollama.com). Os dados da empresa não são enviados para serviços externos.
+- **Dados sintéticos no repositório.** A base publicada aqui (`data/vendas_sintetico.db`) é fictícia e reproduz apenas a estrutura da exportação real. Dados reais ficam em `data/real/`, que o git ignora.
+
+## Como funciona
+
+```mermaid
+flowchart LR
+    A[Exportação do ERP] --> B[Camada silver<br>construir_camadas.py]
+    B --> C[Views gold<br>itens e pedidos_efetivos]
+    C --> D[Catálogo de valores<br>gerar_catalogo.py]
+    D --> E[Prompt do sistema]
+    F[Pergunta em português] --> G[Modelo local<br>Ollama]
+    E --> G
+    G --> H[Consulta SQL]
+    H --> C
+    C --> I[Resposta]
+```
+
+1. **Silver:** limpa a exportação do ERP, padroniza os nomes das colunas e separa a descrição do produto em produto, categoria, medida, variante e cor.
+2. **Gold:** duas views prontas para análise. `itens` tem uma linha por item de nota fiscal e `pedidos_efetivos` tem um pedido por linha, já sem cancelamentos.
+3. **Catálogo:** lista os valores que existem na base (produtos, cores, vendedores) e entra no prompt, para o modelo não inventar nomes.
+4. **Modelo:** recebe o prompt e a pergunta e devolve uma consulta SQL, ou `SEM DADOS` quando a base não tem a informação, ou `ESCLARECER` quando falta um critério na pergunta.
+
+## Resultados do piloto
+
+Acertos nas 30 perguntas de desenvolvimento e nas 10 de validação, com o prompt v2 e as views atuais (condição v2-views):
+
+| Modelo | Onde roda | Desenvolvimento | Validação |
+|---|---|---|---|
+| gemini-3.8-flash | nuvem | 28/30 | 9/10 |
+| gpt-oss:20b | local | 24/30 | 7/10 |
+| gpt-oss-20b | nuvem (Groq) | 22/30 | 7/10 |
+| gemma4:12b, com raciocínio | local | 23/30 | 6/10 |
+| gemma4:12b, sem raciocínio | local | 19/30 | 5/10 |
+| qwen3.5:9b, com raciocínio | local | 17/30 | 4/10 |
+| qwen3.5:9b, sem raciocínio | local | 16/30 | 5/10 |
+| qwen2.5-coder:7b | local | 14/30 | 4/10 |
+
+Os totais de desenvolvimento incluem a pergunta P16, que ficou contaminada no prompt v2 (o exemplo do prompt era a própria pergunta). O modelo em nuvem serve de referência de teto. Os resultados completos, as regras de correção e as limitações do piloto estão em [docs/avaliacao.md](docs/avaliacao.md).
+
+## Estrutura do repositório
+
+| Caminho | Conteúdo |
+|---|---|
+| `construir_camadas.py` | Camada silver, a partir da tabela `vendas` |
+| `sql/views/` | Views gold (`itens.sql` e `pedidos_efetivos.sql`) |
+| `criar_views.py` | Cria ou recria uma view no banco |
+| `gerar_catalogo.py` | Gera o catálogo de valores e o prompt final a partir da base do prompt |
+| `prompts/` | Prompts do sistema, versões v1, v2 e v3 |
+| `perguntar.py` | Faz uma pergunta a um modelo do Ollama |
+| `rodar_lote.py` | Roda todas as perguntas de avaliação em um modelo |
+| `consulta.py` | Executa um arquivo SQL na base |
+| `reexecutar_v2.py` | Reexecuta as respostas salvas do v2 nas views atuais |
+| `perguntas_avaliacao.csv` e `sql/gabarito/` | Perguntas de avaliação e gabaritos |
+| `resultados/` | Respostas dos modelos e correções |
+| `tests/` | Testes automáticos (pytest) |
+| `docs/avaliacao.md` | Protocolo de avaliação do piloto |
+
+## Como rodar
+
+Requisitos: Python 3, [Ollama](https://ollama.com) e um modelo baixado (por exemplo, `ollama pull gpt-oss:20b`).
+
+```bash
+python -m venv venv
+# Windows (PowerShell): .\venv\Scripts\Activate.ps1
+# Linux ou macOS: source venv/bin/activate
+pip install pandas requests pytest
+
+# preparar os dados e o prompt
+python construir_camadas.py
+python criar_views.py sql/views/itens.sql
+python criar_views.py sql/views/pedidos_efetivos.sql
+python gerar_catalogo.py
+
+# fazer uma pergunta
+python perguntar.py gpt-oss:20b prompts/sistema_v3.md resposta.sql "Qual o produto mais vendido em 2026?" --raciocinio medium
+
+# rodar a avaliação completa
+python rodar_lote.py gpt-oss:20b v3 --raciocinio medium
+
+# testes
+python -m pytest -q
+```
+
+## Próximos passos
+
+1. Rodar o prompt v3 nos modelos locais e comparar com as condições v2 e v2-views.
+2. Tratar as categorias de erro ainda não atacadas, como métricas mais complexas e respostas cortadas por limite de contexto.
+3. Elaborar o desenho experimental formal, com um conjunto novo de perguntas, e validar a ferramenta com os dados reais da fábrica.

@@ -1,0 +1,138 @@
+# Protocolo de avaliação: estudo piloto
+
+Este documento registra como o agente foi avaliado até agora: as perguntas de teste, as regras de correção, as versões do prompt, as rodadas feitas e os resultados.
+
+## Natureza do estudo
+
+Trata-se de um **estudo piloto, de caráter exploratório**. O objetivo é entender quais fatores influenciam a taxa de acerto do agente (o modelo, a versão do prompt, a camada de dados e o uso de raciocínio) sobre uma base sintética que reproduz a estrutura da exportação do ERP de uma indústria de embalagens plásticas.
+
+Por ser exploratório, o piloto tem limitações de desenho que impedem conclusões definitivas (ver [Limitações](#7-limitações)): o mesmo conjunto de perguntas foi usado para ajustar e para medir, mais de um fator mudou entre versões e cada condição foi rodada uma única vez. Os resultados servem para orientar decisões, não para confirmá-las.
+
+Ao fim do piloto, será elaborado um **desenho experimental formal**, com um conjunto novo de perguntas, fatores controlados e análise definida antes da coleta, que embasará a oficialização da ferramenta na fábrica.
+
+## 1. Conjunto de perguntas
+
+Definido em 03 e 05/11/2026, antes das rodadas complementares da v1 e da v2.
+
+- `perguntas_avaliacao.csv`: índice das 40 perguntas, separado por `;`. Colunas principais: `id`, `conjunto`, `origem`, `tipo`, `pergunta`, `gabarito` (resultado esperado), `acerto` (respostas aceitas) e `arquivo_sql`.
+- **Desenvolvimento (30 perguntas):** P01 a P30, sem P17; a P09 tem as variantes P09a e P09b.
+  - `origem = original`: P01 a P16 (17 perguntas), usadas para escrever o prompt v2.
+  - `origem = nova`: P18 a P30 (13 perguntas), escritas depois do v2.
+- **Validação (10 perguntas):** V01 a V10. Nunca orientam ajustes no prompt (regra 1).
+- **Gabaritos:** `sql/gabarito/pNN.sql` (desenvolvimento) e `sql/gabarito/validacao/vNN.sql` (validação).
+- **Perguntas sem SQL de gabarito** (o gabarito é o comportamento, como SEM DADOS ou ESCLARECER): P04, P12, P16, P19, P26, V07 e V09.
+
+## 2. Regras
+
+A numeração é mantida porque as regras são citadas pelo número nos registros de correção.
+
+### Desenvolvimento do prompt
+
+- **Regra 1.** Validação nunca orienta ajustes no prompt. Rodar, registrar o placar e não mexer no prompt por causa dela.
+- **Regra 10.** Uma regra ou um exemplo só entra no prompt se existiria sem conhecer as perguntas de teste. Exemplos não podem repetir nem parafrasear perguntas de desenvolvimento ou de validação (decidido em 03/12/2026, no v3, após identificar que o exemplo de ESCLARECER do v2, "qual o melhor mês?", repetia a P16).
+
+### Correção
+
+- **Regra 2.** Comparar o resultado, não o SQL. Números com tolerância de arredondamento.
+- **Regra 3.** Quando o prompt não define um termo, toda resposta defensável pelas regras do prompt conta como acerto (coluna `acerto`).
+- **Regra 4.** SQLs de referência escritos sobre as views gold (`itens` e `pedidos_efetivos`, estado do commit `f76ac08`), validados em 05/11/2026 na base sintética. Valem também como gabarito da v1: os resultados são os mesmos na tabela `vendas`.
+- **Regra 5.** Data de referência: 31/08/2026.
+- **Regra 6.** Em perguntas sem dados, só SEM DADOS conta como acerto. ESCLARECER conta como erro, porque os prompts reservam ESCLARECER para perguntas com mais de uma interpretação (decidido em 05/11/2026, na V09 da v1). Exceção prevista no índice: P19, em que ESCLARECER perguntando se "devoluções" se refere aos cancelamentos também é aceito. O motivo escrito depois de SEM DADOS não precisa estar correto (decidido em 03/12/2026, na V09 do qwen2.5-coder v1).
+- **Regra 7.** Mês ou período sem ano (bimestre, trimestre etc.) se refere ao ano da data de referência (2026). Pedir esclarecimento sobre o ano conta como erro (decidido em 05/11/2026, na P22 do Gemini v1).
+- **Regra 8.** Marcação markdown em volta da consulta (```sql e ```) é removida antes de executar, em todos os modelos. O uso de markdown é anotado na observação como falha de formato e contado à parte (decidido em 10/11/2026, antes da correção das rodadas locais).
+- **Regra 9.** Resposta cortada por limite de contexto (`done_reason = length` no Ollama) conta como erro e não é refeita com contexto maior, para manter o mesmo protocolo em todos os modelos. A partir de 21/11/2026 (commit `fc6d6c4`), o `perguntar.py` registra esses casos como erro no `_tempos.csv`, sem arquivo de resposta (decidido em 21/11/2026, nas rodadas do qwen3.5:9b).
+
+## 3. Versões do prompt
+
+| Versão | Commit | Camada de dados | Conteúdo |
+|---|---|---|---|
+| v1 | `aa3a96f` (29/10/2026) | tabela bruta `vendas` e view `pedidos_efetivos` | Esquema da tabela, regras de negócio curtas, dois exemplos em texto |
+| v2 | `f76ac08` (30/10/2026) | views gold `itens` e `pedidos_efetivos` | Regras de negócio por tema (datas, métricas, significado das perguntas, busca de clientes, arredondamento), seção de SEM DADOS e ESCLARECER, três exemplos com SQL |
+| v3 | `fff9ca6` e `15f69b6` (03/12/2026) | views gold com colunas novas | v2 mais catálogo de valores gerado do banco e critérios objetivos de SEM DADOS e ESCLARECER (detalhes abaixo) |
+
+Observação: a mensagem do commit `10fa06c` (02/11/2026) cita um "prompt de sistema v3", mas o commit só acrescentou o `perguntar.py`. O v3 descrito aqui é o de 03/12/2026.
+
+### Problemas conhecidos do v2
+
+- O exemplo de ESCLARECER ("qual o melhor mês?") repete a pergunta P16, o que contamina essa pergunta.
+- A regra de busca de clientes manda procurar em `nome_fantasia`, que não existia na view `pedidos_efetivos` até o commit `c4ad88a`. Ver a condição v2-views (seção 4).
+
+### Prompt v3
+
+Escrito a partir da análise de erros das perguntas de desenvolvimento do v2.
+
+- `prompts/sistema_v3_base.md`: texto editado à mão, com o marcador `{{CATALOGO}}`.
+- `prompts/sistema_v3.md`: gerado por `python gerar_catalogo.py`, que troca o marcador pelos valores distintos lidos do banco (categoria, produto_base, medida, variante, cor, vendedor e cores por produto). É o arquivo enviado aos modelos e não deve ser editado à mão. Com os dados reais do ERP, basta rodar o script de novo.
+
+Mudanças em relação ao v2:
+
+1. Seção de tabelas com as colunas novas das views, sem valores reais nas descrições (os valores vêm só do catálogo).
+2. Catálogo de valores existentes na base, incluindo as cores disponíveis por produto.
+3. Busca de clientes com LIKE nas colunas sem acento (`cliente_busca` e `nome_fantasia_busca`).
+4. Busca de produtos com = nos valores do catálogo. Produto, cor ou combinação fora do catálogo leva a SEM DADOS.
+5. SEM DADOS definido pelo que a base contém (notas fiscais de venda e de cancelamento), mantida a lista de exemplos do v2.
+6. ESCLARECER só quando a resposta depender de uma métrica que a pergunta não informa e que não está definida em "Significado das perguntas". Saiu o exemplo "qual o melhor mês?", que repetia a P16.
+7. Exemplo da Gama trocado por um cliente inexistente (Padaria São Bento), mantidas a pergunta e a estrutura.
+
+Ficaram de fora, pela regra 10, termos que só aparecem nas perguntas de teste (como participação, boletos e devoluções). Não foram atacadas as categorias de erro de métricas complexas, respostas cortadas e SQL inválido variado.
+
+## 4. Estado das views
+
+Todas as rodadas v1 e v2 (29/10 a 22/11/2026) foram corrigidas com as views da tag `piloto-v1-v2` (commit `eca1531`). Para reproduzir essa correção, usar o banco dessa tag.
+
+A partir do commit `c4ad88a` ("Dados do v3"), as views `itens` e `pedidos_efetivos` ganharam colunas novas: categoria, medida, variante, cor, cidade, uf, `nome_fantasia` em `pedidos_efetivos` e as colunas de busca sem acento. As colunas antigas não mudaram (regra de só acrescentar colunas) e os 40 gabaritos dão o mesmo resultado nos dois bancos.
+
+### Condição v2-views
+
+Obtida em 03/12/2026 sem chamar nenhum modelo. O script `reexecutar_v2.py` executa o SQL salvo das rodadas v2 no banco da tag `piloto-v1-v2` e no banco atual e lista as respostas cujo resultado mudou. As 14 que mudaram (todas falhavam por usar `nome_fantasia` em `pedidos_efetivos`) foram corrigidas pelas mesmas regras e registradas em `resultados/teste_manual_v2_views.csv`, com prompt `v2-views`. As demais mantêm a correção de `teste_manual_v2.csv`.
+
+A diferença entre v2 e v2-views mede o efeito das views novas; a diferença entre v2-views e v3 mede o efeito do prompt.
+
+## 5. Rodadas
+
+| Modelo | Onde roda | Raciocínio | Rodadas v1 e v2 | Pasta em `resultados/v1` e `resultados/v2` |
+|---|---|---|---|---|
+| gemini-3.8-flash | nuvem (Google AI Studio), manual | thinking level Medium, ferramentas desligadas | v1: P01–P16 em 29/10, demais em 05/11; v2: todas em 05/11/2026 | `gemini-3.8-flash` |
+| gpt-oss-20b | nuvem (Groq console), manual | reasoning effort medium, temperatura 0, ferramentas desligadas | v1: P01–P16 em 29/10, demais em 05/11; v2: P01–P16 em 30/10, demais em 05/11/2026 | `gpt-oss-20b` |
+| qwen2.5-coder:7b | local (Ollama) | não tem | 10/11/2026 | `qwen2.5-coder-7b-ollama` |
+| gpt-oss:20b | local (Ollama) | medium | 10/11/2026 | `gpt-oss-20b-ollama` |
+| qwen3.5:9b | local (Ollama) | ligado (`think: true`) | 21/11/2026 | `qwen3.5-9b-ollama-raciocinio` |
+| gemma4:12b | local (Ollama) | ligado (`think: true`) | 21 e 22/11/2026 | `gemma4-12b-ollama-raciocinio` |
+| qwen3.5:9b | local (Ollama) | desligado (`think: false`) | 22/11/2026 | `qwen3.5-9b-ollama-sem-raciocinio` |
+| gemma4:12b | local (Ollama) | desligado (`think: false`) | 22/11/2026 | `gemma4-12b-ollama-sem-raciocinio` |
+
+Condições das rodadas locais: script `rodar_lote.py`, temperatura 0, `num_ctx` 8192, data de referência 31/08/2026, todas as 40 perguntas. Hardware: RTX 4060 de 8 GB e 16 GB de RAM.
+
+As correções ficam em `resultados/teste_manual_v1.csv`, `teste_manual_v2.csv` e `teste_manual_v2_views.csv`, com as colunas `data;modelo;prompt;pergunta;sql_roda;resultado_correto;observacao`.
+
+## 6. Resultados
+
+Acertos por conjunto: desenvolvimento (de 30) e validação (de 10). Os totais de desenvolvimento incluem a P16, contaminada no v2: todos os modelos a acertaram no v2, o que soma um acerto a cada total do v2 em que a P16 estava errada no v1.
+
+| Modelo | v1 desenv. | v2 desenv. | v2-views desenv. | v1 valid. | v2 valid. | v2-views valid. |
+|---|---|---|---|---|---|---|
+| gemini-3.8-flash | 28 | 28 | 28 | 8 | 9 | 9 |
+| gpt-oss:20b (ollama) | 16 | 22 | 24 | 5 | 6 | 7 |
+| gpt-oss-20b (Groq) | 16 | 20 | 22 | 3 | 6 | 7 |
+| gemma4:12b, raciocínio | 19 | 22 | 23 | 5 | 5 | 6 |
+| gemma4:12b, sem raciocínio | 18 | 18 | 19 | 4 | 4 | 5 |
+| qwen3.5:9b, raciocínio | 14 | 17 | 17 | 4 | 3 | 4 |
+| qwen3.5:9b, sem raciocínio | 9 | 15 | 16 | 2 | 4 | 5 |
+| qwen2.5-coder:7b | 12 | 14 | 14 | 4 | 3 | 4 |
+
+O v3 será rodado nas mesmas condições e acrescentado a esta tabela.
+
+Leitura principal do v1 para o v2: somando os oito modelos e condições, a taxa de acerto subiu 16 pontos percentuais nas perguntas originais (de 60% para 76%), que foram usadas para escrever o v2, contra 2 pontos nas perguntas novas (de 49% para 51%) e 6 pontos na validação (de 44% para 50%). Sem a P16, o ganho nas originais cai para 12 pontos (de 62% para 74%). Isso indica que boa parte do ganho do v2 veio de ajustes às perguntas originais, e não de melhora geral.
+
+## 7. Limitações
+
+- **Fatores confundidos.** Entre v1 e v2 mudaram ao mesmo tempo o prompt, a camada de dados (tabela bruta para views gold) e detalhes dos gabaritos. A condição v2-views separa parte desse efeito a partir do v3.
+- **Mesmo conjunto para ajustar e medir.** As perguntas de desenvolvimento orientaram a escrita dos prompts. A validação e as perguntas novas são o termômetro de generalização, mas têm poucas perguntas (10 e 13).
+- **Contaminação da P16 no v2** (ver seção 3).
+- **Uma rodada por condição, com temperatura 0.** Não há repetições para estimar a variação de cada modelo.
+- **Respostas cortadas.** Com raciocínio ligado e temperatura 0, 15% a 20% das respostas do qwen3.5:9b e do gemma4:12b foram cortadas por limite de contexto (regra 9), inclusive em perguntas simples, o que sugere repetição no raciocínio. Os fabricantes recomendam temperatura acima de 0 no modo de raciocínio; essa condição não foi testada. O gpt-oss:20b rodou com raciocínio e temperatura 0 sem esse problema.
+- **Acertos por acaso em entidades inexistentes.** Em perguntas como P20, P28 e V01, um filtro que nunca encontraria nada devolve vazio e conta como acerto pela regra 2, mesmo com a lógica errada.
+- **Base sintética pequena.** Cinco clientes, quatro produtos e cerca de mil itens de nota. A base real tem mais clientes, produtos e cores.
+- **Correção feita por uma única pessoa**, sem segunda correção independente.
+
+Essas limitações são o ponto de partida do desenho experimental formal que sucederá o piloto.
