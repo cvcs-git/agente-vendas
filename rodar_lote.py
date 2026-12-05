@@ -58,7 +58,9 @@ def main():
     with open(arquivo_prompt, encoding="utf-8") as arquivo:
         prompt_sistema = arquivo.read()
  
-    pasta = os.path.join("resultados", args.versao, args.modelo.replace(":", "-") + "-ollama")
+    # raciocínio true/false ganha sufixo na pasta, para as duas condições não se misturarem
+    sufixo = {"true": "-raciocinio", "false": "-sem-raciocinio"}.get((args.raciocinio or "").lower(), "")
+    pasta = os.path.join("resultados", args.versao, args.modelo.replace(":", "-") + "-ollama" + sufixo)
     os.makedirs(pasta, exist_ok=True)
     arquivo_tempos = os.path.join(pasta, "_tempos.csv")
     novo_log = not os.path.exists(arquivo_tempos)
