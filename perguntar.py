@@ -25,7 +25,9 @@ def perguntar(modelo, prompt_sistema, pergunta, raciocinio=None, contexto=8192):
             corpo["think"] = raciocinio
 
     inicio = time.time()
-    resposta = requests.post(URL_OLLAMA, json=corpo, timeout=600)
+    # 30 min: em 05/12/2026 o gemma4 com raciocínio passou de 10 min por resposta
+    # quando parte do modelo transbordou para a memória compartilhada da GPU
+    resposta = requests.post(URL_OLLAMA, json=corpo, timeout=1800)
     resposta.raise_for_status()
     segundos = time.time() - inicio
 
