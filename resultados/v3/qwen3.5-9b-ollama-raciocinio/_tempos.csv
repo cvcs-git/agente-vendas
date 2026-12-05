@@ -1,0 +1,41 @@
+data;modelo;versao;raciocinio;num_ctx;id;segundos;arquivo;erro
+05/12/2026 12:57;qwen3.5:9b;v3;true;8192;P01;110.0;resultados\v3\qwen3.5-9b-ollama-raciocinio\p01.sql;
+05/12/2026 12:59;qwen3.5:9b;v3;true;8192;P02;128.5;resultados\v3\qwen3.5-9b-ollama-raciocinio\p02.sql;
+05/12/2026 13:01;qwen3.5:9b;v3;true;8192;P03;110.0;resultados\v3\qwen3.5-9b-ollama-raciocinio\p03.sql;
+05/12/2026 13:03;qwen3.5:9b;v3;true;8192;P04;15.4;resultados\v3\qwen3.5-9b-ollama-raciocinio\p04.txt;
+05/12/2026 13:03;qwen3.5:9b;v3;true;8192;P05;12.0;resultados\v3\qwen3.5-9b-ollama-raciocinio\p05.sql;
+05/12/2026 13:04;qwen3.5:9b;v3;true;8192;P06;13.4;resultados\v3\qwen3.5-9b-ollama-raciocinio\p06.sql;
+05/12/2026 13:04;qwen3.5:9b;v3;true;8192;P07;178.0;resultados\v3\qwen3.5-9b-ollama-raciocinio\p07.sql;
+05/12/2026 13:07;qwen3.5:9b;v3;true;8192;P08;150.1;resultados\v3\qwen3.5-9b-ollama-raciocinio\p08.sql;
+05/12/2026 13:09;qwen3.5:9b;v3;true;8192;P09a;60.0;resultados\v3\qwen3.5-9b-ollama-raciocinio\p09a.sql;
+05/12/2026 13:10;qwen3.5:9b;v3;true;8192;P09b;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 13:14;qwen3.5:9b;v3;true;8192;P10;15.4;resultados\v3\qwen3.5-9b-ollama-raciocinio\p10.sql;
+05/12/2026 13:14;qwen3.5:9b;v3;true;8192;P11;11.9;resultados\v3\qwen3.5-9b-ollama-raciocinio\p11.sql;
+05/12/2026 13:14;qwen3.5:9b;v3;true;8192;P12;19.8;resultados\v3\qwen3.5-9b-ollama-raciocinio\p12.txt;
+05/12/2026 13:14;qwen3.5:9b;v3;true;8192;P13;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 13:18;qwen3.5:9b;v3;true;8192;P14;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 13:21;qwen3.5:9b;v3;true;8192;P15;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 13:25;qwen3.5:9b;v3;true;8192;P16;58.7;resultados\v3\qwen3.5-9b-ollama-raciocinio\p16.sql;
+05/12/2026 13:26;qwen3.5:9b;v3;true;8192;P18;21.8;resultados\v3\qwen3.5-9b-ollama-raciocinio\p18.txt;
+05/12/2026 13:26;qwen3.5:9b;v3;true;8192;P19;30.8;resultados\v3\qwen3.5-9b-ollama-raciocinio\p19.txt;
+05/12/2026 13:26;qwen3.5:9b;v3;true;8192;P20;25.8;resultados\v3\qwen3.5-9b-ollama-raciocinio\p20.txt;
+05/12/2026 13:27;qwen3.5:9b;v3;true;8192;P21;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 13:30;qwen3.5:9b;v3;true;8192;P22;88.9;resultados\v3\qwen3.5-9b-ollama-raciocinio\p22.sql;
+05/12/2026 13:32;qwen3.5:9b;v3;true;8192;P23;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 13:35;qwen3.5:9b;v3;true;8192;P24;140.1;resultados\v3\qwen3.5-9b-ollama-raciocinio\p24.sql;
+05/12/2026 13:37;qwen3.5:9b;v3;true;8192;P25;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 13:41;qwen3.5:9b;v3;true;8192;P26;10.2;resultados\v3\qwen3.5-9b-ollama-raciocinio\p26.sql;
+05/12/2026 13:41;qwen3.5:9b;v3;true;8192;P27;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 13:44;qwen3.5:9b;v3;true;8192;P28;49.0;resultados\v3\qwen3.5-9b-ollama-raciocinio\p28.sql;
+05/12/2026 13:45;qwen3.5:9b;v3;true;8192;P29;117.0;resultados\v3\qwen3.5-9b-ollama-raciocinio\p29.sql;
+05/12/2026 13:47;qwen3.5:9b;v3;true;8192;P30;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 13:51;qwen3.5:9b;v3;true;8192;V01;12.5;resultados\v3\qwen3.5-9b-ollama-raciocinio\v01.txt;
+05/12/2026 13:51;qwen3.5:9b;v3;true;8192;V02;20.5;resultados\v3\qwen3.5-9b-ollama-raciocinio\v02.sql;
+05/12/2026 13:51;qwen3.5:9b;v3;true;8192;V03;109.9;resultados\v3\qwen3.5-9b-ollama-raciocinio\v03.sql;
+05/12/2026 13:53;qwen3.5:9b;v3;true;8192;V04;22.2;resultados\v3\qwen3.5-9b-ollama-raciocinio\v04.sql;
+05/12/2026 13:53;qwen3.5:9b;v3;true;8192;V05;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 13:57;qwen3.5:9b;v3;true;8192;V06;32.7;resultados\v3\qwen3.5-9b-ollama-raciocinio\v06.sql;
+05/12/2026 13:57;qwen3.5:9b;v3;true;8192;V07;54.8;resultados\v3\qwen3.5-9b-ollama-raciocinio\v07.sql;
+05/12/2026 13:58;qwen3.5:9b;v3;true;8192;V08;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 14:02;qwen3.5:9b;v3;true;8192;V09;12.2;resultados\v3\qwen3.5-9b-ollama-raciocinio\v09.txt;
+05/12/2026 14:02;qwen3.5:9b;v3;true;8192;V10;130.3;resultados\v3\qwen3.5-9b-ollama-raciocinio\v10.sql;

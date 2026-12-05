@@ -1,0 +1,1 @@
+ESCLARECER: A pergunta menciona "rentável", o que implica cálculo de lucro (faturamento menos custos). As tabelas disponíveis contêm apenas informações de faturamento, sem dados de custos, produção ou estoque para calcular rentabilidade real. Você gostaria de saber qual é o cliente com maior faturamento total?
