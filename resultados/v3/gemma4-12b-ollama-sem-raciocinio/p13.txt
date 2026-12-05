@@ -1,0 +1,1 @@
+SEM DADOS: A métrica de "Crescendo ou caindo" está definida apenas para o faturamento total da empresa (comparando a primeira metade dos meses disponíveis com a segunda metade) e não para clientes individuais.

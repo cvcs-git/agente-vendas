@@ -1,0 +1,1 @@
+SEM DADOS: A view pedidos_efetivos não contém dados de cancelamento e a view itens não permite calcular o percentual de pedidos cancelados por cliente de forma direta, pois a métrica de "pedidos cancelados" não está definida nas regras de negócio.

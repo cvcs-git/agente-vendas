@@ -1,0 +1,1 @@
+SEM DADOS: não há informação sobre boletos ou status de pagamento nas views disponíveis.

@@ -1,0 +1,1 @@
+SEM DADOS: A base de dados não fornece a separação entre valor de imposto e valor de produto, apenas o faturamento (sem impostos) e o valor_com_impostos.

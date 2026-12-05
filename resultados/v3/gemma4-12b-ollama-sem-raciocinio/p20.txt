@@ -1,0 +1,1 @@
+SEM DADOS: A base de dados não contém informações sobre a data da última compra de um cliente específico sem que o nome do cliente seja fornecido ou sem que a pergunta especifique qual métrica de tempo deseja analisar.

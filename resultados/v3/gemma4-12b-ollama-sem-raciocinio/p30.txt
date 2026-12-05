@@ -1,0 +1,1 @@
+SEM DADOS: A pergunta depende de uma métrica de "média mensal" que não está definida nas regras de negócio e não pode ser calculada de forma clara para um cliente específico sem uma definição de período ou base de comparação.

@@ -1,0 +1,1 @@
+SEM DADOS: A pergunta solicita uma análise de crescimento/queda de métricas que não está definida nas regras de negócio para produtos, e a métrica de "aumento" não está especificada como faturamento ou unidades para comparação de períodos entre produtos.

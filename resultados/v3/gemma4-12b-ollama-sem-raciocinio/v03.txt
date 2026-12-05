@@ -1,0 +1,1 @@
+SEM DADOS: A base de dados não possui uma coluna de data de cancelamento específica, apenas a data de emissão da nota fiscal de cancelamento.

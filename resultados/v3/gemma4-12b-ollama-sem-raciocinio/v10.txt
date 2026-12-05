@@ -1,0 +1,1 @@
+SEM DADOS: As tabelas disponíveis não possuem uma coluna que identifique o dia da semana da emissão, apenas a data e hora completa.

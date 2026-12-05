@@ -1,0 +1,1 @@
+SEM DADOS: A base de dados não contém informações sobre custos, lucro ou margem, sendo impossível calcular a rentabilidade por cliente.

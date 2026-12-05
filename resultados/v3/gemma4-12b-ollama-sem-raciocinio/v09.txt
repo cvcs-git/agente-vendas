@@ -1,0 +1,1 @@
+SEM DADOS: As tabelas disponíveis registram apenas notas fiscais de venda, cancelamentos e pedidos, não contendo informações sobre boletos ou status de pagamento.

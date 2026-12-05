@@ -1,0 +1,1 @@
+SEM DADOS: A métrica de "clientes que respondem por X% do faturamento" exige uma análise de Pareto ou ranking acumulado que não está definida nas regras de negócio e não pode ser resolvida com uma única consulta SQL simples baseada nas métricas fornecidas.

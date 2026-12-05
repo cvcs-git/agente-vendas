@@ -1,0 +1,1 @@
+SELECT mes FROM itens WHERE cliente_busca LIKE '%beta%' OR nome_fantasia_busca LIKE '%beta%' GROUP BY mes HAVING SUM(faturamento) > (SELECT AVG(mes_faturamento) FROM (SELECT mes, SUM(faturamento) AS mes_faturamento FROM itens WHERE cliente_busca LIKE '%beta%' OR nome_fantasia_busca LIKE '%beta%' GROUP BY mes)) ORDER BY mes;
