@@ -35,20 +35,19 @@ flowchart LR
 
 ## Resultados do piloto
 
-Acertos nas 30 perguntas de desenvolvimento e nas 10 de validação, com o prompt v2 e as views atuais (condição v2-views):
+Acertos nas 30 perguntas de desenvolvimento e nas 10 de validação, do prompt v2 (com as views atuais, condição v2-views) para o prompt v3:
 
 | Modelo | Onde roda | Desenvolvimento | Validação |
 |---|---|---|---|
-| gemini-3.8-flash | nuvem | 28/30 | 9/10 |
-| gpt-oss:20b | local | 24/30 | 7/10 |
-| gpt-oss-20b | nuvem (Groq) | 22/30 | 7/10 |
-| gemma4:12b, com raciocínio | local | 23/30 | 6/10 |
-| gemma4:12b, sem raciocínio | local | 19/30 | 5/10 |
-| qwen3.5:9b, com raciocínio | local | 17/30 | 4/10 |
-| qwen3.5:9b, sem raciocínio | local | 16/30 | 5/10 |
-| qwen2.5-coder:7b | local | 14/30 | 4/10 |
+| gemini-3.8-flash (v2) | nuvem | 28/30 | 9/10 |
+| gpt-oss:20b | local | 24 → 25 | 7 → 9 |
+| gemma4:12b, com raciocínio | local | 23 → 23 | 6 → 9 |
+| gemma4:12b, sem raciocínio | local | 19 → 20 | 5 → 5 |
+| qwen3.5:9b, com raciocínio | local | 17 → 17 | 4 → 7 |
+| qwen3.5:9b, sem raciocínio | local | 16 → 16 | 5 → 7 |
+| qwen2.5-coder:7b | local | 14 → 15 | 4 → 7 |
 
-Os totais de desenvolvimento incluem a pergunta P16, que ficou contaminada no prompt v2 (o exemplo do prompt era a própria pergunta). O modelo em nuvem serve de referência de teto. Os resultados completos, as regras de correção e as limitações do piloto estão em [docs/avaliacao.md](docs/avaliacao.md).
+Os totais de desenvolvimento do v2 incluem a pergunta P16, que ficou contaminada no prompt v2 (o exemplo do prompt era a própria pergunta) e foi corrigida no v3. O modelo em nuvem serve de referência de teto. Os resultados completos, as regras de correção e as limitações do piloto estão em [docs/avaliacao.md](docs/avaliacao.md).
 
 ## Estrutura do repositório
 
@@ -96,6 +95,6 @@ python -m pytest -q
 
 ## Próximos passos
 
-1. Rodar o prompt v3 nos modelos locais e comparar com as condições v2 e v2-views.
+1. Testar no v3 a temperatura recomendada pelos fabricantes nos modelos com raciocínio e incluir as cidades no catálogo (v4).
 2. Tratar as categorias de erro ainda não atacadas, como métricas mais complexas e respostas cortadas por limite de contexto.
 3. Elaborar o desenho experimental formal, com um conjunto novo de perguntas, e validar a ferramenta com os dados reais da fábrica.

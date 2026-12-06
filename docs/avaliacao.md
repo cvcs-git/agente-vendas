@@ -103,24 +103,33 @@ A diferença entre v2 e v2-views mede o efeito das views novas; a diferença ent
 
 Condições das rodadas locais: script `rodar_lote.py`, temperatura 0, `num_ctx` 8192, data de referência 31/08/2026, todas as 40 perguntas. Hardware: RTX 4060 de 8 GB e 16 GB de RAM.
 
-As correções ficam em `resultados/teste_manual_v1.csv`, `teste_manual_v2.csv` e `teste_manual_v2_views.csv`, com as colunas `data;modelo;prompt;pergunta;sql_roda;resultado_correto;observacao`.
+### Rodadas do v3 (05/12/2026)
+
+Só nos seis modelos e condições locais, nas mesmas condições, com pastas de mesmo nome em `resultados/v3/` (o `rodar_lote.py` passou a acrescentar o sufixo `-raciocinio` ou `-sem-raciocinio` sozinho, commit `5470d07`). Observações de execução:
+
+- **gpt-oss:20b:** `ollama ps` mostrou 57% na CPU e 43% na GPU (o modelo, de cerca de 14 GB, não cabe nos 8 GB da placa).
+- **gemma4:12b com raciocínio:** o `ollama ps` mostrou "100% GPU" e tamanho de 1,0 GB (valor incorreto; o modelo tem 11,9 B de parâmetros em Q4_K_M), mas o Gerenciador de Tarefas mostrou cerca de 3 GB na memória compartilhada da GPU e utilização de 1% a 4%. Parte do modelo foi para a RAM, e as respostas ficaram muito mais lentas. Três perguntas passaram do limite de espera de 10 minutos do `perguntar.py`; o limite passou para 30 minutos (commit `3247918`) e a rodada foi retomada. A configuração "CUDA – Sysmem Fallback Policy" da NVIDIA não resolveu. O limite de espera não altera o conteúdo das respostas, mas os tempos dessa rodada não são comparáveis aos do v2. Os erros de conexão durante a reinicialização do Ollama ficaram no `_tempos.csv` e foram desconsiderados: vale o último registro de cada pergunta.
+
+As correções ficam em `resultados/teste_manual_v1.csv`, `teste_manual_v2.csv`, `teste_manual_v2_views.csv` e `teste_manual_v3.csv`, com as colunas `data;modelo;prompt;pergunta;sql_roda;resultado_correto;observacao`.
 
 ## 6. Resultados
 
 Acertos por conjunto: desenvolvimento (de 30) e validação (de 10). Os totais de desenvolvimento incluem a P16, contaminada no v2: todos os modelos a acertaram no v2, o que soma um acerto a cada total do v2 em que a P16 estava errada no v1.
 
-| Modelo | v1 desenv. | v2 desenv. | v2-views desenv. | v1 valid. | v2 valid. | v2-views valid. |
-|---|---|---|---|---|---|---|
-| gemini-3.8-flash | 28 | 28 | 28 | 8 | 9 | 9 |
-| gpt-oss:20b (ollama) | 16 | 22 | 24 | 5 | 6 | 7 |
-| gpt-oss-20b (Groq) | 16 | 20 | 22 | 3 | 6 | 7 |
-| gemma4:12b, raciocínio | 19 | 22 | 23 | 5 | 5 | 6 |
-| gemma4:12b, sem raciocínio | 18 | 18 | 19 | 4 | 4 | 5 |
-| qwen3.5:9b, raciocínio | 14 | 17 | 17 | 4 | 3 | 4 |
-| qwen3.5:9b, sem raciocínio | 9 | 15 | 16 | 2 | 4 | 5 |
-| qwen2.5-coder:7b | 12 | 14 | 14 | 4 | 3 | 4 |
+| Modelo | v1 desenv. | v2 desenv. | v2-views desenv. | v3 desenv. | v1 valid. | v2 valid. | v2-views valid. | v3 valid. |
+|---|---|---|---|---|---|---|---|---|
+| gemini-3.8-flash | 28 | 28 | 28 | não rodado | 8 | 9 | 9 | não rodado |
+| gpt-oss:20b (ollama) | 16 | 22 | 24 | 25 | 5 | 6 | 7 | 9 |
+| gpt-oss-20b (Groq) | 16 | 20 | 22 | não rodado | 3 | 6 | 7 | não rodado |
+| gemma4:12b, raciocínio | 19 | 22 | 23 | 23 | 5 | 5 | 6 | 9 |
+| gemma4:12b, sem raciocínio | 18 | 18 | 19 | 20 | 4 | 4 | 5 | 5 |
+| qwen3.5:9b, raciocínio | 14 | 17 | 17 | 17 | 4 | 3 | 4 | 7 |
+| qwen3.5:9b, sem raciocínio | 9 | 15 | 16 | 16 | 2 | 4 | 5 | 7 |
+| qwen2.5-coder:7b | 12 | 14 | 14 | 15 | 4 | 3 | 4 | 7 |
 
-O v3 será rodado nas mesmas condições e acrescentado a esta tabela.
+Respostas cortadas por limite de contexto (regra 9), de 40: qwen3.5:9b com raciocínio, 8 no v2 e 11 no v3 (inclusive a P25, uma pergunta simples); gemma4:12b com raciocínio, 8 no v2 e 5 no v3.
+
+Leitura do v2-views para o v3, somando os seis modelos e condições locais: a taxa de acerto foi de 63% para 64% no desenvolvimento e de 52% para 73% na validação. No desenvolvimento, os ganhos na busca de produto e cor (P22 +6, P21 +4) foram compensados pela saída do exemplo contaminado (P16, −6, perda que torna a medida mais honesta) e por um efeito colateral do v3 na P29 (−4, ganho de 1): a regra nova manda filtrar com = pelos valores do catálogo, mas as cidades não estão no catálogo, e os modelos escreveram `'Paulista'` onde a base tem `PAULISTA`. Na validação, os maiores ganhos vieram de valores exatos do catálogo (V02 e V06, +6 cada). O critério novo de ESCLARECER não funcionou (P16, P26 e V07 erradas em todos os modelos), e o gemma4 sem raciocínio passou a responder SEM DADOS em 13 perguntas, 8 delas com dados na base.
 
 Leitura principal do v1 para o v2: somando os oito modelos e condições, a taxa de acerto subiu 16 pontos percentuais nas perguntas originais (de 60% para 76%), que foram usadas para escrever o v2, contra 2 pontos nas perguntas novas (de 49% para 51%) e 6 pontos na validação (de 44% para 50%). Sem a P16, o ganho nas originais cai para 12 pontos (de 62% para 74%). Isso indica que boa parte do ganho do v2 veio de ajustes às perguntas originais, e não de melhora geral.
 
