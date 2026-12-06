@@ -7,7 +7,9 @@ import requests
 URL_OLLAMA = "http://localhost:11434/api/chat"
 
 
-def perguntar(modelo, prompt_sistema, pergunta, raciocinio=None, contexto=8192):
+def perguntar(modelo, prompt_sistema, pergunta, raciocinio=None, contexto=8192, amostragem=None):
+    """amostragem: dicionário opcional com temperature, top_p, top_k, min_p e seed.
+    Sem ele, vale temperatura 0, como em todas as rodadas até o v3."""
     corpo = {
         "model": modelo,
         "messages": [
@@ -17,6 +19,8 @@ def perguntar(modelo, prompt_sistema, pergunta, raciocinio=None, contexto=8192):
         "stream": False,
         "options": {"temperature": 0, "num_ctx": contexto},
     }
+    if amostragem:
+        corpo["options"].update(amostragem)
     if raciocinio:
         # gpt-oss aceita "low"/"medium"/"high"; Qwen3.5 e Gemma 4 aceitam true/false
         if raciocinio.lower() in ("true", "false"):
