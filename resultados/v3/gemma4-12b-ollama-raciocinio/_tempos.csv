@@ -1,0 +1,60 @@
+data;modelo;versao;raciocinio;num_ctx;id;segundos;arquivo;erro
+05/12/2026 14:23;gemma4:12b;v3;true;8192;P01;119.9;resultados\v3\gemma4-12b-ollama-raciocinio\p01.sql;
+05/12/2026 14:25;gemma4:12b;v3;true;8192;P02;44.6;resultados\v3\gemma4-12b-ollama-raciocinio\p02.sql;
+05/12/2026 14:25;gemma4:12b;v3;true;8192;P03;168.0;resultados\v3\gemma4-12b-ollama-raciocinio\p03.sql;
+05/12/2026 14:28;gemma4:12b;v3;true;8192;P04;54.8;resultados\v3\gemma4-12b-ollama-raciocinio\p04.txt;
+05/12/2026 14:29;gemma4:12b;v3;true;8192;P05;47.8;resultados\v3\gemma4-12b-ollama-raciocinio\p05.sql;
+05/12/2026 14:30;gemma4:12b;v3;true;8192;P06;106.3;resultados\v3\gemma4-12b-ollama-raciocinio\p06.sql;
+05/12/2026 14:32;gemma4:12b;v3;true;8192;P07;236.6;resultados\v3\gemma4-12b-ollama-raciocinio\p07.sql;
+05/12/2026 14:36;gemma4:12b;v3;true;8192;P08;169.6;resultados\v3\gemma4-12b-ollama-raciocinio\p08.sql;
+05/12/2026 14:38;gemma4:12b;v3;true;8192;P09a;57.6;resultados\v3\gemma4-12b-ollama-raciocinio\p09a.sql;
+05/12/2026 14:39;gemma4:12b;v3;true;8192;P09b;142.4;resultados\v3\gemma4-12b-ollama-raciocinio\p09b.sql;
+05/12/2026 14:42;gemma4:12b;v3;true;8192;P10;51.4;resultados\v3\gemma4-12b-ollama-raciocinio\p10.sql;
+05/12/2026 14:43;gemma4:12b;v3;true;8192;P11;52.4;resultados\v3\gemma4-12b-ollama-raciocinio\p11.sql;
+05/12/2026 14:43;gemma4:12b;v3;true;8192;P12;62.7;resultados\v3\gemma4-12b-ollama-raciocinio\p12.txt;
+05/12/2026 14:45;gemma4:12b;v3;true;8192;P13;;;HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=600)
+05/12/2026 14:55;gemma4:12b;v3;true;8192;P14;;;HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=600)
+05/12/2026 15:05;gemma4:12b;v3;true;8192;P15;336.0;resultados\v3\gemma4-12b-ollama-raciocinio\p15.sql;
+05/12/2026 15:10;gemma4:12b;v3;true;8192;P16;;;HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=600)
+05/12/2026 15:20;gemma4:12b;v3;true;8192;P18;48.2;resultados\v3\gemma4-12b-ollama-raciocinio\p18.txt;
+05/12/2026 15:33;gemma4:12b;v3;true;8192;P13;;;('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+05/12/2026 15:33;gemma4:12b;v3;true;8192;P14;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:33;gemma4:12b;v3;true;8192;P16;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:33;gemma4:12b;v3;true;8192;P19;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:33;gemma4:12b;v3;true;8192;P20;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;P21;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;P22;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;P23;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;P24;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;P25;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;P26;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;P27;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;P28;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;P29;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;P30;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:34;gemma4:12b;v3;true;8192;V01;;;"HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(""HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente""))"
+05/12/2026 15:43;gemma4:12b;v3;true;8192;P13;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 15:50;gemma4:12b;v3;true;8192;P14;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 15:56;gemma4:12b;v3;true;8192;P16;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 16:02;gemma4:12b;v3;true;8192;P19;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 16:09;gemma4:12b;v3;true;8192;P20;80.2;resultados\v3\gemma4-12b-ollama-raciocinio\p20.sql;
+05/12/2026 16:10;gemma4:12b;v3;true;8192;P21;128.0;resultados\v3\gemma4-12b-ollama-raciocinio\p21.sql;
+05/12/2026 16:12;gemma4:12b;v3;true;8192;P22;63.8;resultados\v3\gemma4-12b-ollama-raciocinio\p22.sql;
+05/12/2026 16:13;gemma4:12b;v3;true;8192;P23;223.6;resultados\v3\gemma4-12b-ollama-raciocinio\p23.sql;
+05/12/2026 16:17;gemma4:12b;v3;true;8192;P24;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+05/12/2026 16:24;gemma4:12b;v3;true;8192;P25;67.8;resultados\v3\gemma4-12b-ollama-raciocinio\p25.sql;
+05/12/2026 16:25;gemma4:12b;v3;true;8192;P26;30.8;resultados\v3\gemma4-12b-ollama-raciocinio\p26.sql;
+05/12/2026 16:25;gemma4:12b;v3;true;8192;P27;171.5;resultados\v3\gemma4-12b-ollama-raciocinio\p27.sql;
+05/12/2026 16:28;gemma4:12b;v3;true;8192;P28;32.6;resultados\v3\gemma4-12b-ollama-raciocinio\p28.sql;
+05/12/2026 16:29;gemma4:12b;v3;true;8192;P29;49.9;resultados\v3\gemma4-12b-ollama-raciocinio\p29.sql;
+05/12/2026 16:29;gemma4:12b;v3;true;8192;P30;227.0;resultados\v3\gemma4-12b-ollama-raciocinio\p30.sql;
+05/12/2026 16:33;gemma4:12b;v3;true;8192;V01;60.2;resultados\v3\gemma4-12b-ollama-raciocinio\v01.txt;
+05/12/2026 16:34;gemma4:12b;v3;true;8192;V02;63.9;resultados\v3\gemma4-12b-ollama-raciocinio\v02.sql;
+05/12/2026 16:35;gemma4:12b;v3;true;8192;V03;96.9;resultados\v3\gemma4-12b-ollama-raciocinio\v03.sql;
+05/12/2026 16:37;gemma4:12b;v3;true;8192;V04;78.2;resultados\v3\gemma4-12b-ollama-raciocinio\v04.sql;
+05/12/2026 16:38;gemma4:12b;v3;true;8192;V05;257.1;resultados\v3\gemma4-12b-ollama-raciocinio\v05.sql;
+05/12/2026 16:42;gemma4:12b;v3;true;8192;V06;90.4;resultados\v3\gemma4-12b-ollama-raciocinio\v06.sql;
+05/12/2026 16:44;gemma4:12b;v3;true;8192;V07;172.3;resultados\v3\gemma4-12b-ollama-raciocinio\v07.sql;
+05/12/2026 16:47;gemma4:12b;v3;true;8192;V08;202.6;resultados\v3\gemma4-12b-ollama-raciocinio\v08.sql;
+05/12/2026 16:50;gemma4:12b;v3;true;8192;V09;27.2;resultados\v3\gemma4-12b-ollama-raciocinio\v09.txt;
+05/12/2026 16:51;gemma4:12b;v3;true;8192;V10;167.0;resultados\v3\gemma4-12b-ollama-raciocinio\v10.sql;
