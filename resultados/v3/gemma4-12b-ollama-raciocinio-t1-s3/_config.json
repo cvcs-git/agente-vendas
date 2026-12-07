@@ -1,0 +1,16 @@
+[
+  {
+    "data": "07/12/2026 08:33",
+    "modelo": "gemma4:12b",
+    "versao_prompt": "v3",
+    "raciocinio": "true",
+    "num_ctx": 8192,
+    "amostragem": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 64,
+      "seed": 3
+    },
+    "versao_ollama": "0.40.21"
+  }
+]

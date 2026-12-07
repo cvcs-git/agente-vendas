@@ -1,0 +1,1 @@
+SEM DADOS: As tabelas fornecidas contêm apenas registros de vendas e cancelamentos, não possuindo informações sobre status de pagamento ou datas de vencimento de boletos.

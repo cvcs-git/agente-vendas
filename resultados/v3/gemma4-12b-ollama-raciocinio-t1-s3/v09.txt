@@ -1,0 +1,1 @@
+SEM DADOS: A base de dados não contém informações sobre pagamentos, datas de vencimento ou status de boletos.

@@ -1,0 +1,1 @@
+SEM DADOS: As tabelas fornecidas registram apenas notas fiscais de venda e cancelamento, não contendo dados de produção.

@@ -1,0 +1,1 @@
+SEM DADOS: As tabelas não contêm informações sobre boletos, datas de vencimento ou status de pagamento.

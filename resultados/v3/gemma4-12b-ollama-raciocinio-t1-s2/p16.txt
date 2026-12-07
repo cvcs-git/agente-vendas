@@ -1,0 +1,1 @@
+ESCLARECER: Você gostaria de saber qual foi o melhor mês baseado no faturamento, na quantidade de unidades vendidas ou no número de pedidos?

@@ -1,0 +1,1 @@
+SEM DADOS: A cor 'VERMELHA' não está disponível na base de dados para o produto especificado.

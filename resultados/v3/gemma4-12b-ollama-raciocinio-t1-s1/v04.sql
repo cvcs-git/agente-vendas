@@ -1,0 +1,4 @@
+SELECT COUNT(*) AS pedidos
+FROM pedidos_efetivos
+WHERE (cliente_busca LIKE '%lambda%' OR nome_fantasia_busca LIKE '%lambda%')
+  AND mes = '2026-08'
