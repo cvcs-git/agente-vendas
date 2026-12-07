@@ -62,6 +62,7 @@ Os totais de desenvolvimento do v2 incluem a pergunta P16, que ficou contaminada
 | `rodar_lote.py` | Roda todas as perguntas de avaliação em um modelo |
 | `consulta.py` | Executa um arquivo SQL na base |
 | `reexecutar_v2.py` | Reexecuta as respostas salvas do v2 nas views atuais |
+| `triagem_correcao.py` | Executa as respostas de uma rodada e as compara com os gabaritos, separando o que precisa de correção manual |
 | `perguntas_avaliacao.csv` e `sql/gabarito/` | Perguntas de avaliação e gabaritos |
 | `resultados/` | Respostas dos modelos e correções |
 | `tests/` | Testes automáticos (pytest) |
