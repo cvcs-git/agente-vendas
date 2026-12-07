@@ -1,3 +1,4 @@
+data;modelo;versao;raciocinio;num_ctx;id;segundos;arquivo;erro
 07/12/2026 12:30;gpt-oss:20b;v3;medium;8192;P01;65.9;resultados\v3\gpt-oss-20b-ollama-t1-s1\p01.sql;
 07/12/2026 12:31;gpt-oss:20b;v3;medium;8192;P02;24.4;resultados\v3\gpt-oss-20b-ollama-t1-s1\p02.sql;
 07/12/2026 12:32;gpt-oss:20b;v3;medium;8192;P03;35.7;resultados\v3\gpt-oss-20b-ollama-t1-s1\p03.sql;

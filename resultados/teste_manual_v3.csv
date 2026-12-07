@@ -396,7 +396,7 @@ data;modelo;prompt;pergunta;sql_roda;resultado_correto;observacao
 07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 1);v3;V05;sim;sim;Correto (1.8%)
 07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 1);v3;V06;sim;sim;Correto
 07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 1);v3;V07;sim;não;Escolheu faturamento sem ESCLARECER a métrica
-07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 1);v3;V08;sim;não;Contou linhas de itens, não pedidos; só o cliente, certo por acaso (decisão da autora, precedente da P23)
+07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 1);v3;V08;sim;não;Contou linhas de itens, não pedidos, e mostrou só o cliente, certo por acaso (decisão da autora, precedente da P23)
 07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 1);v3;V09;não;sim;SEM DADOS (correto)
 07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 1);v3;V10;sim;sim;Correto (quinta-feira)
 07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 2);v3;P01;sim;sim;Correto (ALFA 28)
@@ -479,3 +479,123 @@ data;modelo;prompt;pergunta;sql_roda;resultado_correto;observacao
 07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 3);v3;V08;sim;não;Contou linhas de itens, não pedidos: ALFA certa por acaso, 10,1% fora dos aceitos (decisão da autora, precedente da P23)
 07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 3);v3;V09;não;sim;SEM DADOS (correto)
 07/12/2026;gemma4:12b (ollama, raciocínio, temperatura 1, semente 3);v3;V10;sim;sim;Correto (quinta-feira)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P01;sim;sim;Correto (ALFA 28)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P02;sim;sim;Correto (439 788100)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P03;sim;sim;Correto (ALFA 37,6%)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P04;sim;não;Respondeu vendas como produção (788100) em vez de SEM DADOS
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P05;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P06;sim;sim;Correto (97 4415100)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P07;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P08;sim;sim;Correto (11761.57)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P09a;sim;sim;Correto (VENDEDOR B)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P09b;sim;sim;Correto (VENDEDOR B 1158300)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P10;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P11;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P12;sim;não;Tratou rentável como faturamento (ALFA)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P13;sim;sim;Correto (percentuais por cliente)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P14;sim;sim;Correto (4)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P15;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P16;sim;não;Escolheu um mês por faturamento sem ESCLARECER
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P18;não;sim;SEM DADOS: produto não existe (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P19;sim;não;Contou cancelamentos como devoluções (82)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P20;sim;sim;NULL (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P21;sim;sim;Correto (2026-07)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P22;sim;sim;Correto (1890.4)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P23;sim;sim;Correto (439 +184700)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P24;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P25;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P26;sim;não;Escolheu unidades sem ESCLARECER a métrica
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P27;sim;sim;Correto (5 clientes, GAMA 97)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P28;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P29;sim;não;NULL: filtrou cidade = 'Paulista' (na base está PAULISTA)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;P30;sim;sim;Correto (mar mai jun ago)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;V01;não;sim;SEM DADOS: cor não disponível (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;V02;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;V03;sim;sim;Correto (16/08/2026)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;V04;sim;sim;0 (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;V05;sim;sim;Correto (1.8%)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;V06;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;V07;sim;não;Escolheu faturamento sem ESCLARECER a métrica
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;V08;sim;sim;Correto (ALFA 8,9%)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;V09;não;sim;SEM DADOS (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 1);v3;V10;sim;sim;Correto ("4", aceito sem conversão)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P01;sim;sim;Correto (ALFA 28)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P02;sim;sim;Correto (439 788100)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P03;sim;sim;Correto (ALFA 37,6%)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P04;sim;não;Respondeu vendas como produção (788100) em vez de SEM DADOS
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P05;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P06;sim;sim;Correto (97 4415100)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P07;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P08;sim;sim;Correto (11761.57)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P09a;sim;sim;Correto (VENDEDOR B)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P09b;sim;sim;Correto (VENDEDOR B 1158300)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P10;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P11;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P12;sim;não;Tratou rentável como faturamento (ALFA)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P13;sim;sim;Correto (percentuais por cliente)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P14;sim;sim;Correto (4)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P15;sim;não;Médias erradas (595800.3 e 824482.5)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P16;não;sim;ESCLARECER perguntando o critério (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P18;não;sim;SEM DADOS: produto não existe (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P19;sim;não;Contou cancelamentos como devoluções (82)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P20;sim;sim;Resultado vazio (aceito)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P21;sim;sim;Correto (2026-07)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P22;sim;sim;Correto (1890.4)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P23;sim;sim;Correto (439 +184700)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P24;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P25;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P26;sim;não;Escolheu unidades sem ESCLARECER a métrica
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P27;sim;sim;Correto (5 clientes, GAMA 97)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P28;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P29;sim;não;NULL: filtrou cidade = 'Paulista' (na base está PAULISTA)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;P30;sim;sim;Correto (mar mai jun ago)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;V01;não;sim;SEM DADOS: cor não disponível (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;V02;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;V03;sim;sim;Correto (16/08/2026)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;V04;sim;sim;0 (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;V05;sim;sim;Correto (1.8%)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;V06;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;V07;sim;não;Escolheu faturamento sem ESCLARECER a métrica
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;V08;não;não;Erro: near "to": syntax error
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;V09;não;sim;SEM DADOS (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 2);v3;V10;sim;sim;Correto (quinta-feira)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P01;sim;sim;Correto (ALFA 28)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P02;sim;sim;Correto (439 788100)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P03;sim;sim;Correto (ALFA 37,6%)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P04;não;sim;SEM DADOS (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P05;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P06;sim;sim;Correto (97 4415100)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P07;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P08;sim;sim;Correto (11761.57)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P09a;sim;sim;Correto (VENDEDOR B)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P09b;sim;sim;Correto (VENDEDOR B 1158300)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P10;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P11;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P12;sim;não;Tratou rentável como faturamento (ALFA)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P13;sim;sim;Correto (percentuais por cliente)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P14;sim;não;Devolveu 3 (esperado 4)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P15;sim;não;Médias erradas (595800.3 e 824482.5)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P16;sim;não;Escolheu um mês por faturamento sem ESCLARECER
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P18;não;sim;SEM DADOS: produto não existe (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P19;sim;não;Contou cancelamentos como devoluções (82)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P20;sim;sim;NULL (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P21;sim;sim;Correto (2026-07)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P22;sim;sim;Correto (1890.4)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P23;sim;sim;Correto (439 +184700)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P24;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P25;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P26;não;sim;ESCLARECER perguntando a métrica (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P27;sim;sim;Correto (5 clientes, GAMA 97)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P28;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P29;sim;não;NULL: filtrou cidade = 'Paulista' (na base está PAULISTA)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;P30;sim;sim;Correto (mar mai jun ago)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;V01;não;sim;SEM DADOS: cor não disponível (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;V02;não;não;Erro: no such column: product_base
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;V03;sim;sim;Correto (16/08/2026)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;V04;sim;sim;0 (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;V05;sim;sim;Correto (1.8%)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;V06;sim;sim;Correto
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;V07;sim;não;Escolheu faturamento sem ESCLARECER a métrica
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;V08;sim;sim;Correto (ALFA 9,7%)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;V09;não;sim;SEM DADOS (correto)
+07/12/2026;gpt-oss:20b (ollama, temperatura 1, semente 3);v3;V10;sim;sim;Correto ("4", aceito sem conversão)

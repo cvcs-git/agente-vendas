@@ -172,6 +172,22 @@ Rodadas de 07/12/2026, com temperatura 1, top_p 0,95 e top_k 64, recomendados pe
 
 Com a temperatura do fabricante, os cortes caíram de 5 para 0,7 em média e o acerto no desenvolvimento subiu 2,7 pontos (de 77% para 86%), o maior valor entre os modelos locais. A validação ficou estável (9 para 8,3). A oscilação foi menor que a do qwen3.5:9b: 5 das 40 perguntas variaram entre sementes (P14, P15, P16, P27 e V08), 31 foram acertadas nas três e 4 erradas nas três (P19, P26, P29 e V07). Pela primeira vez um modelo local acertou o ESCLARECER da P16 sem o exemplo contaminado (sementes 1 e 2). Os erros fixos são os já conhecidos do v3: devoluções contadas como cancelamentos (P19), métrica escolhida sem ESCLARECER (P26 e V07) e a cidade fora do catálogo (P29). Na semente 1, a P27 veio com o arquivo vazio, contada como erro.
 
+### v3 com a temperatura recomendada pelo fabricante (gpt-oss:20b, raciocínio medium)
+
+Rodadas de 07/12/2026, com temperatura 1, top_p 1 e top_k 0, recomendados pela OpenAI, raciocínio `medium` (o gpt-oss não permite desligar o raciocínio) e três sementes. Pastas `resultados/v3/gpt-oss-20b-ollama-t1-s1` a `-s3` (com `--raciocinio medium`, o nome da pasta não ganha o sufixo `-raciocinio`). A semente 1 foi interrompida no início (o terminal foi fechado) e retomada; o `_tempos.csv` dela ficou sem cabeçalho, acrescentado depois sem mudar os registros.
+
+| Condição | Desenv. (30) | Valid. (10) | Respostas cortadas (40) | Tempo total |
+|---|---|---|---|---|
+| Temperatura 0 (v3) | 25 | 9 | 0 | |
+| Temperatura 1, semente 1 | 24 | 9 | 0 | 19,5 min |
+| Temperatura 1, semente 2 | 24 | 8 | 0 | 23,3 min |
+| Temperatura 1, semente 3 | 24 | 8 | 0 | 20,1 min |
+| Temperatura 1, média | 24,0 | 8,3 | 0 | 21,0 min |
+
+No gpt-oss:20b, que já não cortava respostas com temperatura 0, a temperatura do fabricante não trouxe ganho: 24,0 contra 25 no desenvolvimento e 8,3 contra 9 na validação, diferenças dentro da oscilação entre sementes. 7 das 40 perguntas variaram (P04, P14, P15, P16, P26, V02 e V08), 29 foram acertadas nas três e 4 erradas nas três (P12, P19, P29 e V07). Com temperatura 1, ele passou a responder com dados perguntas sem dados em duas sementes (P04, produção lida como vendas) e acertou o ESCLARECER uma vez na P16 e uma na P26. Foi o modelo mais rápido: cerca de 21 min por rodada, contra cerca de 62 min do gemma4:12b.
+
+Figuras: `docs/figuras/piloto_versoes_prompt.png` (acertos por versão do prompt) e `docs/figuras/piloto_temperatura.png` (temperatura 0 contra a do fabricante nos três modelos com raciocínio), geradas por `graficos_piloto.py`.
+
 Leitura do v2-views para o v3, somando os seis modelos e condições locais: a taxa de acerto foi de 63% para 64% no desenvolvimento e de 52% para 73% na validação. No desenvolvimento, os ganhos na busca de produto e cor (P22 +6, P21 +4) foram compensados pela saída do exemplo contaminado (P16, −6, perda que torna a medida mais honesta) e por um efeito colateral do v3 na P29 (−4, ganho de 1): a regra nova manda filtrar com = pelos valores do catálogo, mas as cidades não estão no catálogo, e os modelos escreveram `'Paulista'` onde a base tem `PAULISTA`. Na validação, os maiores ganhos vieram de valores exatos do catálogo (V02 e V06, +6 cada). O critério novo de ESCLARECER não funcionou (P16, P26 e V07 erradas em todos os modelos), e o gemma4 sem raciocínio passou a responder SEM DADOS em 13 perguntas, 8 delas com dados na base.
 
 Leitura principal do v1 para o v2: somando os oito modelos e condições, a taxa de acerto subiu 16 pontos percentuais nas perguntas originais (de 60% para 76%), que foram usadas para escrever o v2, contra 2 pontos nas perguntas novas (de 49% para 51%) e 6 pontos na validação (de 44% para 50%). Sem a P16, o ganho nas originais cai para 12 pontos (de 62% para 74%). Isso indica que boa parte do ganho do v2 veio de ajustes às perguntas originais, e não de melhora geral.

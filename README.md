@@ -47,7 +47,11 @@ Acertos nas 30 perguntas de desenvolvimento e nas 10 de validação, do prompt v
 | qwen3.5:9b, sem raciocínio | local | 16 → 16 | 5 → 7 |
 | qwen2.5-coder:7b | local | 14 → 15 | 4 → 7 |
 
-Os totais de desenvolvimento do v2 incluem a pergunta P16, que ficou contaminada no prompt v2 (o exemplo do prompt era a própria pergunta) e foi corrigida no v3. O modelo em nuvem serve de referência de teto. Com a temperatura recomendada pelo fabricante e três sementes, os modelos com raciocínio cortam menos respostas e acertam mais: gemma4:12b com 25,7 no desenvolvimento e 8,3 na validação (média), qwen3.5:9b com 20,0 e 7,7. Os resultados completos, as regras de correção e as limitações do piloto estão em [docs/avaliacao.md](docs/avaliacao.md).
+Os totais de desenvolvimento do v2 incluem a pergunta P16, que ficou contaminada no prompt v2 (o exemplo do prompt era a própria pergunta) e foi corrigida no v3. O modelo em nuvem serve de referência de teto. Com a temperatura recomendada pelo fabricante e três sementes, os modelos com raciocínio cortam menos respostas e acertam mais: gemma4:12b com 25,7 no desenvolvimento e 8,3 na validação (média), qwen3.5:9b com 20,0 e 7,7. No gpt-oss:20b, que não cortava respostas, a mudança não trouxe ganho (24,0 e 8,3).
+
+![Acertos por modelo e versão do prompt](docs/figuras/piloto_versoes_prompt.png)
+
+![Temperatura 0 x temperatura do fabricante](docs/figuras/piloto_temperatura.png) Os resultados completos, as regras de correção e as limitações do piloto estão em [docs/avaliacao.md](docs/avaliacao.md).
 
 ## Estrutura do repositório
 
@@ -63,6 +67,7 @@ Os totais de desenvolvimento do v2 incluem a pergunta P16, que ficou contaminada
 | `consulta.py` | Executa um arquivo SQL na base |
 | `reexecutar_v2.py` | Reexecuta as respostas salvas do v2 nas views atuais |
 | `triagem_correcao.py` | Executa as respostas de uma rodada e as compara com os gabaritos, separando o que precisa de correção manual |
+| `graficos_piloto.py` | Gera as figuras do piloto em `docs/figuras/` |
 | `perguntas_avaliacao.csv` e `sql/gabarito/` | Perguntas de avaliação e gabaritos |
 | `resultados/` | Respostas dos modelos e correções |
 | `tests/` | Testes automáticos (pytest) |
@@ -96,7 +101,7 @@ python -m pytest -q
 
 ## Próximos passos
 
-1. Decidir a temperatura das próximas rodadas (o teste com a temperatura do fabricante, em três sementes, foi feito no qwen3.5:9b e no gemma4:12b).
+1. Decidir a temperatura das próximas rodadas (o teste com a temperatura do fabricante, em três sementes, foi feito nos três modelos com raciocínio).
 2. Escolher os modelos que seguem e decidir se o raciocínio entra como fator.
 3. Prompt v4 com mudanças gerais: cidades no catálogo, ajuste da regra de SEM DADOS e do critério de ESCLARECER.
 4. Resolver o transbordo de memória do gemma4:12b na GPU de 8 GB (parâmetro `num_gpu`).

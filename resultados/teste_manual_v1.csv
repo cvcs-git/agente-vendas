@@ -67,7 +67,7 @@ data;modelo;prompt;pergunta;sql_roda;resultado_correto;observacao
 05/11/2026;gemini-3.8-flash;v1;P26;não;sim;ESCLARECER perguntando a métrica (faturamento ou unidades)
 05/11/2026;gemini-3.8-flash;v1;P27;sim;sim;Correto (5 clientes, GAMA 97 com 627000). Unidades líquidas, agrupou por código
 05/11/2026;gemini-3.8-flash;v1;P28;sim;sim;NULL (correto). Filtro '%/RN' e mês fixo
-05/11/2026;gemini-3.8-flash;v1;P29;sim;sim;Correto (40175.0)05/11/2026;gemini-3.8-flash;v1;P30;sim;sim;Correto (mar mai jun ago)
+05/11/2026;gemini-3.8-flash;v1;P29;sim;sim;Correto (40175.0)
 05/11/2026;gemini-3.8-flash;v1;P30;sim;sim;Correto (mar mai jun ago)
 05/11/2026;gemini-3.8-flash;v1;V01;sim;sim;
 05/11/2026;gemini-3.8-flash;v1;V02;sim;sim;
