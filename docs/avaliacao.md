@@ -52,6 +52,7 @@ Casos decididos durante a correção, registrados também na coluna `observacao`
 - P23 do qwen3.5:9b sem raciocínio no v3: produto certo por acaso, com os dois bimestres iguais e aumento errado; contada como erro, pelo mesmo critério da P09b respondida com faturamento em vez de unidades (05/12/2026).
 - P12 respondida com ESCLARECER, mesmo explicando corretamente a falta de dados de custo: erro, pela regra 6.
 - Erros de conexão e tempo esgotado não são respostas do modelo: são desconsiderados, e vale o último registro de cada pergunta no `_tempos.csv`. O tempo máximo de espera do `perguntar.py` passou de 10 para 30 minutos em 05/12/2026, sem efeito sobre o conteúdo das respostas.
+- V08 do gemma4:12b com temperatura 1 (sementes 1 e 3): o percentual foi calculado sobre linhas de itens, não sobre pedidos; o cliente (ALFA) saiu certo por acaso, com 10,1% na semente 3, fora dos valores aceitos. Contada como erro nas duas, pelo precedente da P23 (decisão da autora, 07/12/2026).
 - Quando o `_tempos.csv` se perde (desligamento do computador), as perguntas sem resposta anteriores à última respondida são tratadas como cortadas (regra 9), pela ordem de execução, e as posteriores são rodadas com `--ids` (07/12/2026).
 
 ## 3. Versões do prompt
@@ -157,6 +158,20 @@ Com a temperatura do fabricante, os cortes caíram de 11 para 3,7 em média, e o
 
 A semente 3 foi interrompida por um desligamento do computador, que apagou o `_tempos.csv`. As perguntas sem resposta antes da última respondida (P03, P13, P14, P21, P24 e P30) foram tratadas como cortadas, deduzido pela ordem de execução; V05 a V10 foram rodadas depois, com `--ids`. Os tempos dessa semente se perderam.
 
+### v3 com a temperatura recomendada pelo fabricante (gemma4:12b com raciocínio)
+
+Rodadas de 07/12/2026, com temperatura 1, top_p 0,95 e top_k 64, recomendados pelo fabricante, e três sementes (1, 2 e 3). Pastas `resultados/v3/gemma4-12b-ollama-raciocinio-t1-s1` a `-s3`.
+
+| Condição | Desenv. (30) | Valid. (10) | Respostas cortadas (40) | Tempo total |
+|---|---|---|---|---|
+| Temperatura 0 (v3) | 23 | 9 | 5 | 66,5 min (35 respostas) |
+| Temperatura 1, semente 1 | 26 | 8 | 0 | 62,7 min |
+| Temperatura 1, semente 2 | 26 | 9 | 1 | 61,5 min |
+| Temperatura 1, semente 3 | 25 | 8 | 1 | 62,6 min |
+| Temperatura 1, média | 25,7 | 8,3 | 0,7 | 62,3 min |
+
+Com a temperatura do fabricante, os cortes caíram de 5 para 0,7 em média e o acerto no desenvolvimento subiu 2,7 pontos (de 77% para 86%), o maior valor entre os modelos locais. A validação ficou estável (9 para 8,3). A oscilação foi menor que a do qwen3.5:9b: 5 das 40 perguntas variaram entre sementes (P14, P15, P16, P27 e V08), 31 foram acertadas nas três e 4 erradas nas três (P19, P26, P29 e V07). Pela primeira vez um modelo local acertou o ESCLARECER da P16 sem o exemplo contaminado (sementes 1 e 2). Os erros fixos são os já conhecidos do v3: devoluções contadas como cancelamentos (P19), métrica escolhida sem ESCLARECER (P26 e V07) e a cidade fora do catálogo (P29). Na semente 1, a P27 veio com o arquivo vazio, contada como erro.
+
 Leitura do v2-views para o v3, somando os seis modelos e condições locais: a taxa de acerto foi de 63% para 64% no desenvolvimento e de 52% para 73% na validação. No desenvolvimento, os ganhos na busca de produto e cor (P22 +6, P21 +4) foram compensados pela saída do exemplo contaminado (P16, −6, perda que torna a medida mais honesta) e por um efeito colateral do v3 na P29 (−4, ganho de 1): a regra nova manda filtrar com = pelos valores do catálogo, mas as cidades não estão no catálogo, e os modelos escreveram `'Paulista'` onde a base tem `PAULISTA`. Na validação, os maiores ganhos vieram de valores exatos do catálogo (V02 e V06, +6 cada). O critério novo de ESCLARECER não funcionou (P16, P26 e V07 erradas em todos os modelos), e o gemma4 sem raciocínio passou a responder SEM DADOS em 13 perguntas, 8 delas com dados na base.
 
 Leitura principal do v1 para o v2: somando os oito modelos e condições, a taxa de acerto subiu 16 pontos percentuais nas perguntas originais (de 60% para 76%), que foram usadas para escrever o v2, contra 2 pontos nas perguntas novas (de 49% para 51%) e 6 pontos na validação (de 44% para 50%). Sem a P16, o ganho nas originais cai para 12 pontos (de 62% para 74%). Isso indica que boa parte do ganho do v2 veio de ajustes às perguntas originais, e não de melhora geral.
@@ -167,7 +182,7 @@ Leitura principal do v1 para o v2: somando os oito modelos e condições, a taxa
 - **Mesmo conjunto para ajustar e medir.** As perguntas de desenvolvimento orientaram a escrita dos prompts. A validação e as perguntas novas são o termômetro de generalização, mas têm poucas perguntas (10 e 13).
 - **Contaminação da P16 no v2** (ver seção 3).
 - **Uma rodada por condição, com temperatura 0.** Até o v3, não havia repetições para estimar a variação de cada modelo. No teste com a temperatura do fabricante (qwen3.5:9b, três sementes), 11 das 40 perguntas tiveram resultado diferente entre as sementes, o que indica que diferenças de 1 a 3 acertos entre condições de rodada única podem ser oscilação.
-- **Respostas cortadas.** Com raciocínio ligado e temperatura 0, 15% a 20% das respostas do qwen3.5:9b e do gemma4:12b foram cortadas por limite de contexto (regra 9), inclusive em perguntas simples, o que sugere repetição no raciocínio. Os fabricantes recomendam temperatura acima de 0 no modo de raciocínio; no qwen3.5:9b, a temperatura do fabricante reduziu os cortes de 11 para 3,7 em média (seção 6), e o teste no gemma4:12b está em andamento. O gpt-oss:20b rodou com raciocínio e temperatura 0 sem esse problema.
+- **Respostas cortadas.** Com raciocínio ligado e temperatura 0, 15% a 20% das respostas do qwen3.5:9b e do gemma4:12b foram cortadas por limite de contexto (regra 9), inclusive em perguntas simples, o que sugere repetição no raciocínio. Os fabricantes recomendam temperatura acima de 0 no modo de raciocínio; no qwen3.5:9b, a temperatura do fabricante reduziu os cortes de 11 para 3,7 em média (seção 6), e no gemma4:12b, de 5 para 0,7. O gpt-oss:20b rodou com raciocínio e temperatura 0 sem esse problema.
 - **Acertos por acaso em entidades inexistentes.** Em perguntas como P20, P28 e V01, um filtro que nunca encontraria nada devolve vazio e conta como acerto pela regra 2, mesmo com a lógica errada.
 - **Base sintética pequena.** Cinco clientes, quatro produtos e cerca de mil itens de nota. A base real tem mais clientes, produtos e cores.
 - **Correção feita por uma única pessoa**, sem segunda correção independente.

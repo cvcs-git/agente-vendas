@@ -17,6 +17,7 @@ Situações:
     TEXTO           resposta SEM DADOS ou ESCLARECER (comparar com o esperado)
     SQL_SEM_GABARITO consulta para pergunta cujo gabarito é um comportamento
     CORTADA         resposta cortada por limite de contexto (regra 9)
+    VAZIA           arquivo de resposta sem conteúdo
     SEM_ARQUIVO     sem resposta e sem registro de corte (conferir o _tempos.csv)
 """
 
@@ -128,6 +129,10 @@ def triar(pasta, indice):
             resultado.append(item)
             continue
         texto, item["markdown"] = tirar_markdown(arquivo.read_text(encoding="utf-8"))
+        if not texto.strip():
+            item["situacao"] = "VAZIA"
+            resultado.append(item)
+            continue
         inicio = texto.lstrip().upper()
         if inicio.startswith("SEM DADOS") or inicio.startswith("ESCLARECER"):
             item["situacao"] = "TEXTO"
