@@ -42,6 +42,18 @@ A numeração é mantida porque as regras são citadas pelo número nos registro
 - **Regra 8.** Marcação markdown em volta da consulta (```sql e ```) é removida antes de executar, em todos os modelos. O uso de markdown é anotado na observação como falha de formato e contado à parte (decidido em 10/11/2026, antes da correção das rodadas locais).
 - **Regra 9.** Resposta cortada por limite de contexto (`done_reason = length` no Ollama) conta como erro e não é refeita com contexto maior, para manter o mesmo protocolo em todos os modelos. A partir de 21/11/2026 (commit `fc6d6c4`), o `perguntar.py` registra esses casos como erro no `_tempos.csv`, sem arquivo de resposta (decidido em 21/11/2026, nas rodadas do qwen3.5:9b).
 
+### Decisões pontuais de correção
+
+Casos decididos durante a correção, registrados também na coluna `observacao` dos CSVs:
+
+- V04 do gpt-oss:20b local na condição v2-views: a consulta devolve "NAO" para "o cliente lambda fez algum pedido?"; contada como acerto pela regra 3 (03/12/2026).
+- O motivo escrito depois de SEM DADOS não precisa estar correto (regra 6, 03/12/2026).
+- P27 do gemma4:12b sem raciocínio no v3: os cinco pares cliente-produto estão corretos e a lógica de escolha também, mas a coluna de unidades mostra um item e não a soma; contada como acerto (05/12/2026).
+- P23 do qwen3.5:9b sem raciocínio no v3: produto certo por acaso, com os dois bimestres iguais e aumento errado; contada como erro, pelo mesmo critério da P09b respondida com faturamento em vez de unidades (05/12/2026).
+- P12 respondida com ESCLARECER, mesmo explicando corretamente a falta de dados de custo: erro, pela regra 6.
+- Erros de conexão e tempo esgotado não são respostas do modelo: são desconsiderados, e vale o último registro de cada pergunta no `_tempos.csv`. O tempo máximo de espera do `perguntar.py` passou de 10 para 30 minutos em 05/12/2026, sem efeito sobre o conteúdo das respostas.
+- Quando o `_tempos.csv` se perde (desligamento do computador), as perguntas sem resposta anteriores à última respondida são tratadas como cortadas (regra 9), pela ordem de execução, e as posteriores são rodadas com `--ids` (07/12/2026).
+
 ## 3. Versões do prompt
 
 | Versão | Commit | Camada de dados | Conteúdo |
@@ -50,7 +62,7 @@ A numeração é mantida porque as regras são citadas pelo número nos registro
 | v2 | `f76ac08` (30/10/2026) | views gold `itens` e `pedidos_efetivos` | Regras de negócio por tema (datas, métricas, significado das perguntas, busca de clientes, arredondamento), seção de SEM DADOS e ESCLARECER, três exemplos com SQL |
 | v3 | `fff9ca6` e `15f69b6` (03/12/2026) | views gold com colunas novas | v2 mais catálogo de valores gerado do banco e critérios objetivos de SEM DADOS e ESCLARECER (detalhes abaixo) |
 
-Observação: a mensagem do commit `10fa06c` (02/11/2026) cita um "prompt de sistema v3", mas o commit só acrescentou o `perguntar.py`. O v3 descrito aqui é o de 03/12/2026.
+Observação: a mensagem do commit `10fa06c` (02/11/2026) cita um "prompt de sistema v3", mas o commit só acrescentou o `perguntar.py`. O v3 descrito aqui é o de 03/12/2026. Um rascunho anterior de v3, escrito em 02/11/2026 no computador de casa, nunca chegou ao repositório (nem o `requirements.txt` daquela data). Algumas ideias dele seguem como candidatas ao v4, desde que passem pela regra 10: (1) apresentar logo no início o formato como exatamente uma de três opções (uma consulta SQL, SEM DADOS ou ESCLARECER), porque o v2 abre e fecha dizendo "só SQL" e deixa a exceção no meio, o que pode explicar por que a recusa piorou (hipótese levantada pela autora em 30/10/2026); (2) exemplos de recusa e de esclarecimento que não repitam perguntas do teste; (3) regra de tendência que divide ao meio os meses com dados, em vez de semestres do calendário.
 
 ### Problemas conhecidos do v2
 
@@ -154,7 +166,7 @@ Leitura principal do v1 para o v2: somando os oito modelos e condições, a taxa
 - **Fatores confundidos.** Entre v1 e v2 mudaram ao mesmo tempo o prompt, a camada de dados (tabela bruta para views gold) e detalhes dos gabaritos. A condição v2-views separa parte desse efeito a partir do v3.
 - **Mesmo conjunto para ajustar e medir.** As perguntas de desenvolvimento orientaram a escrita dos prompts. A validação e as perguntas novas são o termômetro de generalização, mas têm poucas perguntas (10 e 13).
 - **Contaminação da P16 no v2** (ver seção 3).
-- **Uma rodada por condição, com temperatura 0.** Não há repetições para estimar a variação de cada modelo.
+- **Uma rodada por condição, com temperatura 0.** Até o v3, não havia repetições para estimar a variação de cada modelo. No teste com a temperatura do fabricante (qwen3.5:9b, três sementes), 11 das 40 perguntas tiveram resultado diferente entre as sementes, o que indica que diferenças de 1 a 3 acertos entre condições de rodada única podem ser oscilação.
 - **Respostas cortadas.** Com raciocínio ligado e temperatura 0, 15% a 20% das respostas do qwen3.5:9b e do gemma4:12b foram cortadas por limite de contexto (regra 9), inclusive em perguntas simples, o que sugere repetição no raciocínio. Os fabricantes recomendam temperatura acima de 0 no modo de raciocínio; essa condição não foi testada. O gpt-oss:20b rodou com raciocínio e temperatura 0 sem esse problema.
 - **Acertos por acaso em entidades inexistentes.** Em perguntas como P20, P28 e V01, um filtro que nunca encontraria nada devolve vazio e conta como acerto pela regra 2, mesmo com a lógica errada.
 - **Base sintética pequena.** Cinco clientes, quatro produtos e cerca de mil itens de nota. A base real tem mais clientes, produtos e cores.

@@ -75,7 +75,7 @@ Requisitos: Python 3, [Ollama](https://ollama.com) e um modelo baixado (por exem
 python -m venv venv
 # Windows (PowerShell): .\venv\Scripts\Activate.ps1
 # Linux ou macOS: source venv/bin/activate
-pip install pandas requests pytest
+pip install -r requirements.txt
 
 # preparar os dados e o prompt
 python construir_camadas.py
@@ -95,6 +95,8 @@ python -m pytest -q
 
 ## Próximos passos
 
-1. Testar no v3 a temperatura recomendada pelos fabricantes nos modelos com raciocínio e incluir as cidades no catálogo (v4).
-2. Tratar as categorias de erro ainda não atacadas, como métricas mais complexas e respostas cortadas por limite de contexto.
-3. Elaborar o desenho experimental formal, com um conjunto novo de perguntas, e validar a ferramenta com os dados reais da fábrica.
+1. Concluir o teste da temperatura recomendada pelo fabricante no gemma4:12b com raciocínio (três sementes) e decidir a temperatura das próximas rodadas.
+2. Escolher os modelos que seguem e decidir se o raciocínio entra como fator.
+3. Prompt v4 com mudanças gerais: cidades no catálogo, ajuste da regra de SEM DADOS e do critério de ESCLARECER.
+4. Resolver o transbordo de memória do gemma4:12b na GPU de 8 GB (parâmetro `num_gpu`).
+5. Elaborar o desenho experimental formal, com um conjunto novo de perguntas, e validar a ferramenta com os dados reais da fábrica.
