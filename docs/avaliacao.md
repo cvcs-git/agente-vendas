@@ -129,6 +129,22 @@ Acertos por conjunto: desenvolvimento (de 30) e validação (de 10). Os totais d
 
 Respostas cortadas por limite de contexto (regra 9), de 40: qwen3.5:9b com raciocínio, 8 no v2 e 11 no v3 (inclusive a P25, uma pergunta simples); gemma4:12b com raciocínio, 8 no v2 e 5 no v3.
 
+### v3 com a temperatura recomendada pelo fabricante (qwen3.5:9b com raciocínio)
+
+Rodadas de 06 e 07/12/2026 (commit `dbc1f1c` para as opções de amostragem), com temperatura 0,6, top_p 0,95, top_k 20 e min_p 0, recomendados pelo fabricante para o modo de raciocínio, e três sementes (1, 2 e 3). Pastas `resultados/v3/qwen3.5-9b-ollama-raciocinio-t0.6-s1` a `-s3`; parâmetros e versão do Ollama em `_config.json`.
+
+| Condição | Desenv. (30) | Valid. (10) | Respostas cortadas (40) |
+|---|---|---|---|
+| Temperatura 0 (v3) | 17 | 7 | 11 |
+| Temperatura 0,6, semente 1 | 19 | 8 | 0 |
+| Temperatura 0,6, semente 2 | 21 | 7 | 4 |
+| Temperatura 0,6, semente 3 | 20 | 8 | 7 |
+| Temperatura 0,6, média | 20,0 | 7,7 | 3,7 |
+
+Com a temperatura do fabricante, os cortes caíram de 11 para 3,7 em média, e o acerto no desenvolvimento subiu 3 pontos. Em compensação, 11 das 40 perguntas tiveram resultado diferente entre as sementes (acerto numa, erro em outra), o que mostra que uma rodada única com temperatura 0 esconde a oscilação do modelo; 22 perguntas foram acertadas nas três sementes e 7 erradas nas três. A semente 1 teve 4 erros de sintaxe SQL, contra 1 e 0 nas outras.
+
+A semente 3 foi interrompida por um desligamento do computador, que apagou o `_tempos.csv`. As perguntas sem resposta antes da última respondida (P03, P13, P14, P21, P24 e P30) foram tratadas como cortadas, deduzido pela ordem de execução; V05 a V10 foram rodadas depois, com `--ids`. Os tempos dessa semente se perderam.
+
 Leitura do v2-views para o v3, somando os seis modelos e condições locais: a taxa de acerto foi de 63% para 64% no desenvolvimento e de 52% para 73% na validação. No desenvolvimento, os ganhos na busca de produto e cor (P22 +6, P21 +4) foram compensados pela saída do exemplo contaminado (P16, −6, perda que torna a medida mais honesta) e por um efeito colateral do v3 na P29 (−4, ganho de 1): a regra nova manda filtrar com = pelos valores do catálogo, mas as cidades não estão no catálogo, e os modelos escreveram `'Paulista'` onde a base tem `PAULISTA`. Na validação, os maiores ganhos vieram de valores exatos do catálogo (V02 e V06, +6 cada). O critério novo de ESCLARECER não funcionou (P16, P26 e V07 erradas em todos os modelos), e o gemma4 sem raciocínio passou a responder SEM DADOS em 13 perguntas, 8 delas com dados na base.
 
 Leitura principal do v1 para o v2: somando os oito modelos e condições, a taxa de acerto subiu 16 pontos percentuais nas perguntas originais (de 60% para 76%), que foram usadas para escrever o v2, contra 2 pontos nas perguntas novas (de 49% para 51%) e 6 pontos na validação (de 44% para 50%). Sem a P16, o ganho nas originais cai para 12 pontos (de 62% para 74%). Isso indica que boa parte do ganho do v2 veio de ajustes às perguntas originais, e não de melhora geral.
