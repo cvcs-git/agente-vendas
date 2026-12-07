@@ -1,0 +1,16 @@
+[
+  {
+    "data": "07/12/2026 12:50",
+    "modelo": "gpt-oss:20b",
+    "versao_prompt": "v3",
+    "raciocinio": "medium",
+    "num_ctx": 8192,
+    "amostragem": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "seed": 2
+    },
+    "versao_ollama": "0.40.21"
+  }
+]

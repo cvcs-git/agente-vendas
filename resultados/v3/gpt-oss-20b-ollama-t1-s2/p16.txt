@@ -1,0 +1,1 @@
+ESCLARECER: Qual métrica você deseja comparar para determinar o melhor mês (faturamento, unidades, número de pedidos, ticket médio, etc.)?

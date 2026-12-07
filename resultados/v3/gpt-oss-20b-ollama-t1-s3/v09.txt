@@ -1,0 +1,1 @@
+SEM DADOS: os dados sobre boletos e seu status de atraso não estão presentes nas views disponíveis.
