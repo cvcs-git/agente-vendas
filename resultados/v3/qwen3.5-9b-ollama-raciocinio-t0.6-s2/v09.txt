@@ -1,0 +1,1 @@
+SEM DADOS: A base de dados disponível apenas contém informações de notas fiscais, pedidos e itens de venda, sem registros sobre boletos, pagamentos ou status de cobrança.

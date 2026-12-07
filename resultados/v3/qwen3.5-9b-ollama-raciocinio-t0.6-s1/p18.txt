@@ -1,0 +1,1 @@
+SEM DADOS: O produto 'alças' não consta na lista de produtos disponíveis (produto_base) definidos na seção Valores existentes na base.

@@ -1,0 +1,1 @@
+SEM DADOS: A base de dados não possui registro separado para devoluções (returns). Apenas vendas e cancelamentos são registrados na view itens, onde cancelamentos representam pedidos ou notas canceladas antes do envio, não produtos devolvidos após entrega.

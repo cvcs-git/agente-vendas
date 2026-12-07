@@ -1,0 +1,1 @@
+SEM DADOS: o produto 'alças' não existe como categoria ou produto_base válido na base

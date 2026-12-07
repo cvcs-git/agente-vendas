@@ -1,0 +1,1 @@
+SEM DADOS: As views disponíveis (itens e pedidos_efetivos) não contêm informações sobre status de pagamento ou boletos, apenas notas fiscais e pedidos de vendas.

@@ -1,0 +1,1 @@
+SEM DADOS: A rentabilidade requer dados de custos, produção ou margem, que não estão disponíveis nas tabelas fornecidas (apenas faturamento e quantidade).
