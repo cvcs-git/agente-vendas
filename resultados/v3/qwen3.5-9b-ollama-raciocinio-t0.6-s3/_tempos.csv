@@ -1,0 +1,7 @@
+data;modelo;versao;raciocinio;num_ctx;id;segundos;arquivo;erro
+07/12/2026 06:12;qwen3.5:9b;v3;true;8192;V05;177.1;resultados\v3\qwen3.5-9b-ollama-raciocinio-t0.6-s3\v05.sql;
+07/12/2026 06:15;qwen3.5:9b;v3;true;8192;V06;46.4;resultados\v3\qwen3.5-9b-ollama-raciocinio-t0.6-s3\v06.sql;
+07/12/2026 06:15;qwen3.5:9b;v3;true;8192;V07;63.1;resultados\v3\qwen3.5-9b-ollama-raciocinio-t0.6-s3\v07.sql;
+07/12/2026 06:16;qwen3.5:9b;v3;true;8192;V08;;;resposta cortada: atingiu o limite de contexto (num_ctx)
+07/12/2026 06:20;qwen3.5:9b;v3;true;8192;V09;13.9;resultados\v3\qwen3.5-9b-ollama-raciocinio-t0.6-s3\v09.txt;
+07/12/2026 06:20;qwen3.5:9b;v3;true;8192;V10;115.7;resultados\v3\qwen3.5-9b-ollama-raciocinio-t0.6-s3\v10.sql;

@@ -1,0 +1,1 @@
+SEM DADOS: As views disponíveis (itens e pedidos_efetivos) não contêm informações sobre boletos, vencimentos ou status de pagamento. O banco de dados registra apenas notas fiscais de venda e cancelamento, com produtos, quantidades, valores, clientes, vendedores, cidades e datas de emissão.
