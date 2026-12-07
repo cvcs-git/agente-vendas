@@ -2,3 +2,5 @@ pandas
 requests
 pytest
 matplotlib
+scipy
+statsmodels

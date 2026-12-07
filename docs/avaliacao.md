@@ -188,6 +188,26 @@ No gpt-oss:20b, que já não cortava respostas com temperatura 0, a temperatura 
 
 Figuras: `docs/figuras/piloto_versoes_prompt.png` (acertos por versão do prompt) e `docs/figuras/piloto_temperatura.png` (temperatura 0 contra a do fabricante nos três modelos com raciocínio), geradas por `graficos_piloto.py`.
 
+### Testes estatísticos (07/12/2026)
+
+Script `analise_estatistica.py` (scipy e statsmodels). Unidade de análise: a pergunta, com acerto 0 ou 1. Testes pareados, porque todas as condições respondem às mesmas perguntas. Correção de Holm para comparações múltiplas.
+
+**Versões do prompt, seis modelos locais somados** (Friedman entre v1, v2, v2-views e v3; Wilcoxon pareado entre pares, com o número de modelos que acertaram cada pergunta, de 0 a 6):
+
+| Conjunto | Friedman | v1 → v2 | v2 → v2-views | v2-views → v3 | v1 → v3 |
+|---|---|---|---|---|---|
+| Todas (40) | p = 0,005 | 47% → 55%, p = 0,14 | 55% → 60%, p = 0,22 | 60% → 67%, p = 0,35 | **47% → 67%, p = 0,006** |
+| Desenvolvimento (30) | p = 0,016 | 49% → 60%, p = 0,07 | p = 0,36 | 63% → 64%, p = 0,79 | 49% → 64%, p = 0,07 |
+| Validação (10) | p = 0,41 | 40% → 42%, p = 1 | p = 1 | 52% → 73%, p = 1 | 40% → 73%, p = 0,19 |
+
+Valores de p já corrigidos por Holm nas comparações entre pares. Sem a P16, contaminada no v2, o desenvolvimento dá resultado parecido (v1 → v3: 50% → 67%, p = 0,050).
+
+**Por modelo** (Cochran Q nas 40 perguntas; McNemar exato com Holm): a versão do prompt teve efeito significativo no gpt-oss:20b local (Q p < 0,001; v1 → v3 com 14 perguntas que passaram a acertar e 1 que passou a errar, p = 0,004), no qwen3.5:9b sem raciocínio (Q p < 0,001; v1 → v3 p = 0,017) e no gpt-oss-20b da Groq (Q p = 0,007, sem par significativo depois de Holm). Nos demais modelos, não houve diferença significativa.
+
+**Temperatura no v3** (temperatura 0 contra a média das três sementes, Wilcoxon por pergunta): nenhuma diferença significativa (gemma4 80% → 85%, p = 0,31; qwen3.5 60% → 69%, p = 0,30; gpt-oss 85% → 81%, p = 0,06; os três somados 75% → 78%, p = 0,44). A redução dos cortes é clara, mas o efeito no acerto não se distingue da oscilação com 40 perguntas.
+
+**Leitura.** O conjunto das mudanças do v1 ao v3 melhorou o acerto de forma estatisticamente significativa (cerca de 20 pontos nos seis modelos locais), mas nenhuma etapa isolada (v1 → v2, views novas, v2-views → v3) foi significativa depois da correção para comparações múltiplas. Com 40 perguntas, só diferenças grandes aparecem; ganhos de 5 pontos exigiriam cerca de 100 perguntas, como previsto no desenho experimental formal. Ressalvas: as perguntas de desenvolvimento orientaram os prompts (o ganho nelas superestima a generalização); a validação, com 10 perguntas, não tem poder para detectar nada; somar os modelos trata os seis como fixos, e um modelo de efeitos mistos (pergunta e modelo como efeitos aleatórios) fica para o estudo formal.
+
 Leitura do v2-views para o v3, somando os seis modelos e condições locais: a taxa de acerto foi de 63% para 64% no desenvolvimento e de 52% para 73% na validação. No desenvolvimento, os ganhos na busca de produto e cor (P22 +6, P21 +4) foram compensados pela saída do exemplo contaminado (P16, −6, perda que torna a medida mais honesta) e por um efeito colateral do v3 na P29 (−4, ganho de 1): a regra nova manda filtrar com = pelos valores do catálogo, mas as cidades não estão no catálogo, e os modelos escreveram `'Paulista'` onde a base tem `PAULISTA`. Na validação, os maiores ganhos vieram de valores exatos do catálogo (V02 e V06, +6 cada). O critério novo de ESCLARECER não funcionou (P16, P26 e V07 erradas em todos os modelos), e o gemma4 sem raciocínio passou a responder SEM DADOS em 13 perguntas, 8 delas com dados na base.
 
 Leitura principal do v1 para o v2: somando os oito modelos e condições, a taxa de acerto subiu 16 pontos percentuais nas perguntas originais (de 60% para 76%), que foram usadas para escrever o v2, contra 2 pontos nas perguntas novas (de 49% para 51%) e 6 pontos na validação (de 44% para 50%). Sem a P16, o ganho nas originais cai para 12 pontos (de 62% para 74%). Isso indica que boa parte do ganho do v2 veio de ajustes às perguntas originais, e não de melhora geral.

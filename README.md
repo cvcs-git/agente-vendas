@@ -68,6 +68,7 @@ Os totais de desenvolvimento do v2 incluem a pergunta P16, que ficou contaminada
 | `reexecutar_v2.py` | Reexecuta as respostas salvas do v2 nas views atuais |
 | `triagem_correcao.py` | Executa as respostas de uma rodada e as compara com os gabaritos, separando o que precisa de correção manual |
 | `graficos_piloto.py` | Gera as figuras do piloto em `docs/figuras/` |
+| `analise_estatistica.py` | Testes estatísticos do piloto (Cochran Q, McNemar, Friedman, Wilcoxon) |
 | `perguntas_avaliacao.csv` e `sql/gabarito/` | Perguntas de avaliação e gabaritos |
 | `resultados/` | Respostas dos modelos e correções |
 | `tests/` | Testes automáticos (pytest) |
