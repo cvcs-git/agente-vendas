@@ -15,18 +15,7 @@ Hoje, cada pergunta sobre vendas depende de alguém montar um relatório à mão
 
 ## Como funciona
 
-```mermaid
-flowchart LR
-    A[Exportação do ERP] --> B[Camada silver<br>construir_camadas.py]
-    B --> C[Views gold<br>itens e pedidos_efetivos]
-    C --> D[Catálogo de valores<br>gerar_catalogo.py]
-    D --> E[Prompt do sistema]
-    F[Pergunta em português] --> G[Modelo local<br>Ollama]
-    E --> G
-    G --> H[Consulta SQL]
-    H --> C
-    C --> I[Resposta]
-```
+<p align="center"><img src="docs/figuras/fluxo_como_funciona.png" alt="Fluxo do agente: pergunta, prompt com schema e catálogo de valores, modelo local, SQL, banco de dados e resposta" width="540"></p>
 
 1. **Silver:** limpa a exportação do ERP, padroniza os nomes das colunas e separa a descrição do produto em produto, categoria, medida, variante e cor.
 2. **Gold:** duas views prontas para análise. `itens` tem uma linha por item de nota fiscal e `pedidos_efetivos` tem um pedido por linha, já sem cancelamentos.
@@ -51,7 +40,9 @@ Os totais de desenvolvimento do v2 incluem a pergunta P16, que ficou contaminada
 
 ![Acertos por modelo e versão do prompt](docs/figuras/piloto_versoes_prompt.png)
 
-![Temperatura 0 x temperatura do fabricante](docs/figuras/piloto_temperatura.png) Os resultados completos, as regras de correção e as limitações do piloto estão em [docs/avaliacao.md](docs/avaliacao.md).
+![Temperatura 0 x temperatura do fabricante](docs/figuras/piloto_temperatura.png)
+
+Os resultados completos, as regras de correção e as limitações do piloto estão em [docs/avaliacao.md](docs/avaliacao.md).
 
 ## Estrutura do repositório
 
